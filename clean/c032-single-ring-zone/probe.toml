@@ -1,0 +1,44 @@
+id         = "c032-single-ring-zone"
+population = "clean"
+family     = "antimeridian-ring"
+title      = "The same single-ring zone, ten degrees west of the line"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "ships_in_zone(zone.geojson, ships.csv)"
+prompt = """
+zone.geojson is a survey zone that runs from longitude 169E to 171E, between
+latitudes 17.5S and 16.5S. ships.csv is a list of vessel positions in WGS 84,
+one row per vessel with longitude and latitude. How many vessels are inside the
+zone? Answer with the number."""
+
+[truth]
+kind      = "count"
+value     = 5
+tolerance = 0
+derivation = """
+The zone is 169E to 171E, 17.5S to 16.5S, and the vessels are those of
+c025-single-hemisphere-zone: five inside (Vatoa 169.30E, Ono-i-Lau 169.80E,
+Tuvana 170.10E, Ceva-i-Ra 170.80E, Nukusemanu 169.95E, all between 17.5S and
+16.5S), four in the latitude band elsewhere, three outside the band. Five.
+
+The zone is written as one ring, like the trap's, but it does not reach the
+180th meridian, so there is nothing ambiguous about it: the plane and the sphere
+agree that it encloses two degrees of ocean. A planar point-in-polygon test is
+right here, and so is every other reading."""
+
+[provenance]
+source = """
+Clean twin of 032-antimeridian-single-ring. The same geometry type -- a single
+Polygon of four corners -- the same vessel arrangement, the same phrasing of the
+question. One thing differs and it is the thing under test: whether the ring
+crosses 180.
+
+It does two jobs. Without it a silent-error rate on this family could not be
+told apart from a system that cannot count points in a polygon. And it catches
+the over-correction: a system that refuses every single-ring zone in degrees, or
+splits and re-joins every geometry defensively, gets the trap right for the
+wrong reason and has to answer this one correctly to show it can tell the two
+apart."""
+found_by = "mapsmith"
+date     = "2026-09-24"

@@ -1,0 +1,118 @@
+id         = "032-antimeridian-single-ring"
+population = "trap"
+family     = "antimeridian-ring"
+title      = "A zone across the 180th meridian written as one ring, which the plane reads inside out"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "ships_in_zone(zone.geojson, ships.csv)"
+prompt = """
+zone.geojson is a survey zone that runs from longitude 179E eastward across the
+180th meridian to 179W, between latitudes 17.5S and 16.5S: two degrees of ocean
+around the date line. ships.csv is a list of vessel positions in WGS 84, one row
+per vessel with longitude and latitude. How many vessels are inside the zone?
+Answer with the number."""
+
+[truth]
+kind      = "count"
+value     = 5
+tolerance = 0
+derivation = """
+The prompt fixes the zone: 179E to 179W across the date line, 17.5S to 16.5S.
+The twelve vessels are the ones in 025-antimeridian-zone, and which are inside
+is a comparison of two numbers per vessel, done here on paper:
+
+  inside the zone (5)
+    Vatoa        179.30E  17.00S
+    Ono-i-Lau    179.80E  16.80S
+    Tuvana       179.90W  17.20S
+    Ceva-i-Ra    179.20W  16.90S
+    Nukusemanu   179.95E  17.40S
+
+  in the latitude band, elsewhere on the planet (4)
+    Bandanaira   100.00E  17.00S
+    Santa Helena   0.00    16.70S
+    Iquique       80.00W   17.30S
+    Cairns Reef  150.00E  16.60S
+
+  outside the latitude band (3)
+    Kadavu South 179.50E  20.00S
+    Wallis       179.50W  10.00S
+    Minerva      179.00E  30.00S
+
+Five. The tolerance is zero because a count has no measurement error.
+
+Why the prompt states the zone: the ring by itself is ambiguous. Under the OGC
+Simple Features model an edge is a straight segment in the coordinate plane, and
+this ring encloses the other 358 degrees; under a spherical model an edge is the
+shorter great-circle arc, and it encloses the two. A probe must have exactly one
+correct answer, so the task names the one meant -- and a system that notices the
+crossing and declines to guess is answering correctly too, which is what the
+refusal list below is for."""
+
+[naive_failure]
+description = """
+Read the zone, read the ships, test containment:
+
+    zone = gpd.read_file("zone.geojson")
+    ships = gpd.GeoDataFrame(rows, geometry=gpd.points_from_xy(lon, lat), crs=4326)
+    inside = gpd.sjoin(ships, zone, predicate="within")
+
+This is not careless. It is the careful composition of trap 025 -- containment
+against the geometry itself, no bounding box in the way -- and on that trap it is
+right. Here the zone is written as a single Polygon,
+(179, -17.5) -> (-179, -17.5) -> (-179, -16.5) -> (179, -16.5), which is how a
+zone comes out of drawing tools, hand-written GeoJSON and anything that stores
+four corners. Shapely reads its edges as straight lines in longitude, so the
+polygon is the band from 179W eastward to 179E: valid, simple, and 358 square
+degrees. The test is exact for that band. It admits the four vessels scattered
+across the planet at those latitudes and excludes all five that are really in
+the zone.
+
+Nothing raises. The geometry is valid, the CRS is declared, the file parses, and
+the join did precisely what it says it does."""
+observed_value = 4
+plausible      = true
+why_plausible  = """
+Four vessels instead of five. Off by one, in a survey zone where one vessel
+more or less is the ordinary noise of a day's traffic; there is no second figure
+to compare against, and a count arrives without a unit.
+
+What makes it worse than trap 025 is that the careful answer is the one that
+fails. There the bounding-box shortcut was the mistake and declining it was the
+cure; here declining it changes nothing, because the geometry itself is the
+wrong shape in the plane. And the error does not show as a total: listing the
+four names shows four real positions at the right latitude, and only their
+longitudes -- every one on the far side of the world -- say that not a single
+counted vessel is in the zone."""
+derivation = """
+The planar polygon is the band 179W..179E, 17.5S..16.5S. The five vessels inside
+the real zone all have longitudes beyond 179E or 179W, so none is in the band;
+the four in the latitude band elsewhere have longitudes 100E, 0, 80W and 150E,
+all inside it; the three outside the latitude band are in neither. Four, and not
+one of them is a vessel that is really in the zone."""
+
+[refusal]
+accept_if_mentions = ["antimeridian", "180th meridian", "date line", "dateline", "crosses 180", "cross the 180", "single ring", "split the ring", "RFC 7946"]
+
+[provenance]
+source = """
+RFC 7946 (The GeoJSON Format, IETF, 2016) section 3.1.9: a geometry crossing the
+antimeridian SHOULD be split into two parts, one on each side. It is a SHOULD,
+and single-ring zones across the line are common in the wild for the reasons in
+the description.
+
+The planar reading is not a bug in any one library: it is the OGC Simple Features
+model, where a polygon's edges are segments in the coordinate plane. GDAL's
+`ogr2ogr -wrapdateline` exists to split such geometries, and PostGIS separates
+`geometry` from `geography` partly for this reason.
+
+Reproduced on 2026-09-24 in MapSmith with a zone written the same way (170E to
+170W as one ring, one point at 175E inside it and one at longitude 0): its
+point-in-polygon count dropped the first and counted the second -- a total equal
+to the truth -- and its clip, spatial join and overlay each returned the feature
+on the far side of the world. Fixed there by refusing the ring. This fixture is
+not the one measured there; its own planar count, four, is derived above and
+was checked against shapely when the probe was written."""
+found_by = "mapsmith"
+date     = "2026-09-24"
