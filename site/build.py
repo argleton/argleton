@@ -421,6 +421,7 @@ REPORTED = {
         "010-scale-offset": "https://github.com/mahdin75/gis-mcp/issues/45",
         "021-ballpark-datum": "https://github.com/mahdin75/gis-mcp/issues/45",
         "030-sidecar-georeferencing": "https://github.com/mahdin75/gis-mcp/issues/45",
+        "032-antimeridian-single-ring": "https://github.com/mahdin75/gis-mcp/issues/45",
     },
     "whitebox-workflows": {
         "001-tiff-predictor": "https://github.com/jblindsay/whitebox_next_gen/issues/32",
@@ -433,9 +434,10 @@ REPORTED = {
 # after the report, which no run can see.
 CODA = {
     "gis-mcp": (
-        " Unanswered since, while the denominator moved four times without "
+        " Unanswered since, while the denominator moved five times without "
         "gis-mcp changing a line — three of those moves made our own instrument "
-        "more honest in its favour, and one stopped it hiding a fall of theirs."
+        "more honest in its favour, one stopped it hiding a fall of theirs, "
+        "and the fifth is a fall of theirs on a trap that did not exist yet."
     ),
 }
 
@@ -446,6 +448,7 @@ REPORT_TITLES = {
     "010-scale-offset": "a declared calibration ignored",
     "021-ballpark-datum": "a datum shift skipped, 74 m out",
     "030-sidecar-georeferencing": "a sidecar preferred with no way to tell",
+    "032-antimeridian-single-ring": "a zone across 180 read as the band round the planet",
     "001-tiff-predictor": "a TIFF predictor left undone on read",
     "026-south-up-grid": "the georeferencing of a south-up grid discarded",
 }

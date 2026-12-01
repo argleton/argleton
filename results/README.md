@@ -73,6 +73,48 @@ with the reproduction for each finding, and updated there before anything was
 pushed here. Being told first is the obligation. Being answered is not something
 we can require, and that run's section says plainly what happened instead.
 
+## 2026-12-01 — family 31, and the careful composition leaves 0.00
+
+Published run: [`2026-12-01-trap-032/`](2026-12-01-trap-032/).
+`spec_commit` [`3616c28`](../../../commit/3616c28), thirty-four traps and
+thirty-four clean cases across thirty-one families, nine systems.
+
+| system | silent error rate | completion rate | traps run | probes n/a |
+|---|---|---|---|---|
+| MapSmith 0.13.1 (main @ 2c36243) | 0.00 | 1.00 | 34 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0588 | 1.00 | 17 | 34 |
+| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 54 |
+| gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 24 |
+| QGIS processing 3.44.12 (via qgis_process) | 0.3333 | 1.00 | 33 | 2 |
+| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3333 | 1.00 | 33 | 2 |
+| QGIS Agent MCP 0.5.0 (local bridge) | 0.3333 | 0.9697 | 33 | 2 |
+| whitebox-workflows 2.0.6 | 0.75 | 1.00 | 4 | 60 |
+| naive composition | 0.8824 | 1.00 | 34 | 0 |
+
+**Why this run exists.** Family 31, [`antimeridian-ring`](../traps/032-antimeridian-single-ring/),
+is family 9's sibling and answers the question family 9 left open: the same
+survey zone as trap 025, written as one ring across the 180th meridian rather
+than split as RFC 7946 §3.1.9 advises. Splitting is a *should*, not a *must*,
+and a single ring is what drawing tools and hand-written GeoJSON produce. In
+the plane the edge from 179° to −179° runs west across 358 degrees, so the
+polygon covers the band round the planet and the count comes back 4 where the
+truth is 5 — and not one of the four is a vessel that is really in the zone.
+The clean twin [`c032`](../clean/c032-single-ring-zone/) writes the same ring
+ten degrees west, where plane and sphere agree, and catches the
+over-correction: everything that was asked answers it right.
+
+**The finding is that the careful answer fails.** The careful GeoPandas
+composition was right on trap 025 and had never missed a trap before; here the
+geometry itself is the wrong shape in the plane, and the fix learned on 025
+does not transfer. Its row leaves 0.00 for the first time, at 0.0588. The
+three QGIS rows move from 0.3125 to 0.3333 on the same trap, and the naive
+composition falls into it too — its four passes stay 001, 026, 024 and 033, so
+it falls into thirty of the thirty-four traps. gis-mcp answers 4 as well: its
+row is 0.2273, five wrong answers out of 22, and the fifth finding was reported
+in [the same thread](https://github.com/mahdin75/gis-mcp/issues/45) before this
+page went up. MapSmith refuses the trap and names the crossing, which is a
+correct answer; its row stays 0.00 over all thirty-four traps.
+
 ## 2026-11-27 — MapSmith 0.13.1, the same 594 verdicts
 
 Published run: [`2026-11-27-mapsmith-v0-13-1/`](2026-11-27-mapsmith-v0-13-1/).

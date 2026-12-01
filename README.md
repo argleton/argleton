@@ -44,13 +44,14 @@ The probes ship with the runner, so that is the whole setup — release 0.7.0 ca
 installing it and rerunning reproduces that table rather than a version of it, for the
 versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.6.0
 carries 31 traps and 29 families, and adapters that count trap 028 against the three QGIS
-rows; 0.5.0 carries the old truth of trap 024. Both reproduce less.) The checkout here is
-ahead of it: this checkout has 34 traps and 31 families, the pair the release does not carry
-being the antimeridian single-ring 032/c032, and the published table is a run over 33 of
-them, made before that pair landed — installing the release reproduces that run, not a run
-over this checkout. Whenever the checkout here runs ahead of the release, this paragraph
-says so, because a reader who cannot reproduce the table on this page has been told
-something untrue.
+rows; 0.5.0 carries the old truth of trap 024. Both reproduce less.)
+The checkout here is ahead of it: this checkout has 34 traps and 31 families,
+the pair the release does not carry being the antimeridian single-ring 032/c032,
+and the published table further down is the run over this checkout — installing
+the release reproduces the previous table, over the 33 traps the release
+carries, not this one. Whenever the checkout here runs ahead of the release,
+this paragraph says so, because a reader who cannot reproduce the table on this
+page has been told something untrue.
 
 To read the probes, change them, or add one, take the checkout instead — the probes are the point of the
 repository and `probe.toml` is meant to be read:
@@ -180,12 +181,17 @@ rate means a system did not fail silently *on these probes*.
 
 ## Results
 
-All thirty families, `spec_commit` pinned, no agent in the loop — [every run,
+All thirty-one families, `spec_commit` pinned, no agent in the loop — [every run,
 and what the numbers do not say](results/).
 
-The run of 2026-11-27 measures MapSmith 0.13.1 by release and commit and
-nkarasiak/qgis-mcp 0.15.3; every verdict matches the run of 2026-10-30, which
-added a multi-step selection with ordered IDs. MapSmith 0.13.0 corrected a
+The run of 2026-12-01 is the first over thirty-one families, and it is the run
+where the careful GeoPandas composition leaves 0.00 for the first time: family 31
+writes the survey zone of trap 025 as one ring across the 180th meridian — which
+RFC 7946 allows without prescribing it — and the plane reads the ring as the band
+round the planet, so the composition that was right on 025 answers 4 where the
+truth is 5. The three QGIS rows, gis-mcp and the naive composition fall into the
+same trap, and MapSmith refuses it, naming the crossing — a correct answer, and
+its row stays 0.00 over all thirty-four traps. MapSmith 0.13.0 corrected a
 silent error in its own interpolation that no family here covers, so the first
 row read 0.00 while it was there
 ([what the row does not say](results/README.md#2026-11-26--mapsmith-0130-and-what-an-unchanged-row-does-not-say)).
@@ -199,15 +205,15 @@ area ([erratum](results/README.md#erratum-2026-09-27-trap-028-on-the-three-qgis-
 
 | system | silent error rate | completion rate | traps run | not applicable |
 |---|---|---|---|---|
-| MapSmith 0.13.1 (main @ 0f990b2) — **ours** | 0.00 | 1.00 | 33 | 0 |
-| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.00 | 1.00 | 16 | 34 |
-| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 52 |
-| gis-mcp 0.15.0 | 0.1905 | 1.00 | 21 | 24 |
-| QGIS processing 3.44.12 (via qgis_process) | 0.3125 | 1.00 | 32 | 2 |
-| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3125 | 1.00 | 32 | 2 |
-| QGIS Agent MCP 0.5.0 (local bridge) | 0.3125 | 0.9688 | 32 | 2 |
-| whitebox-workflows 2.0.6 | 0.75 | 1.00 | 4 | 58 |
-| naive composition | 0.8788 | 1.00 | 33 | 0 |
+| MapSmith 0.13.1 (main @ 2c36243) — **ours** | 0.00 | 1.00 | 34 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0588 | 1.00 | 17 | 34 |
+| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 54 |
+| gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 24 |
+| QGIS processing 3.44.12 (via qgis_process) | 0.3333 | 1.00 | 33 | 2 |
+| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3333 | 1.00 | 33 | 2 |
+| QGIS Agent MCP 0.5.0 (local bridge) | 0.3333 | 0.9697 | 33 | 2 |
+| whitebox-workflows 2.0.6 | 0.75 | 1.00 | 4 | 60 |
+| naive composition | 0.8824 | 1.00 | 34 | 0 |
 
 The last two columns are not decoration. A rate over two traps and a rate over
 eight are different claims, and an adapter that could only be asked one question
@@ -231,18 +237,21 @@ says which probe it is and why part of that number is our own error handling
 rather than theirs.
 
 **gis-mcp is the first row here that is not ours to fix, and it is written so a
-reader can tell whose limit each number is.** The 0.1905 is four wrong answers out
-of 21 traps attempted, every one returned with `status: "success"`: 4 wells
+reader can tell whose limit each number is.** The 0.2273 is five wrong answers out
+of 22 traps attempted, every one returned with `status: "success"`: 4 wells
 where the file holds 31, an NDVI of 0.25 where the declared calibration gives
-0.3333, a latitude 74 m out, and a parcel four times its own area. The
+0.3333, a latitude 74 m out, a parcel four times its own area, and — since this
+run — 4 vessels where the zone written as one ring across the 180th meridian
+holds 5. The
 24 not applicable are twelve traps and their twelve clean twins, on
 which our adapter found no composition of gis-mcp's tools that answers the
 question — a limit of its tool surface as our adapter reads it, and our bug to
 fix if a composition exists and we missed it. Its maintainer was told first, in
 [an issue filed on 4 September](https://github.com/mahdin75/gis-mcp/issues/45)
-and again before this was published, and neither message has been answered; the
-denominator has moved four times without gis-mcp changing a line, lowering the
-rate each time. [The full section](results/#2026-09-10--the-first-system-here-whose-defects-are-not-ours-to-fix)
+and again before this was published — the fifth finding included — and neither
+message has been answered; the denominator has moved five times without gis-mcp
+changing a line, and the fifth move raises the rate, because gis-mcp answers the
+new trap wrong too. [The full section](results/#2026-09-10--the-first-system-here-whose-defects-are-not-ours-to-fix)
 gives every one of those numbers with its provenance.
 
 Three findings frame everything here, one per run. From the first run:
