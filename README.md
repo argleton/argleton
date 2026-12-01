@@ -40,14 +40,17 @@ pip install "argleton[fixtures]"
 ```
 
 The probes ship with the runner, so that is the whole setup — release 0.7.0 carries the
-33 traps and 30 families the published table further down was run over, including the
-multi-step 034/c034 pair, and the adapters that table was made with: installing it and
-rerunning reproduces the table rather than a version of it, for the versions of the measured
-systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.6.0 carries 31 traps and 29
-families, and adapters that count trap 028 against the three QGIS rows; 0.5.0 carries the old
-truth of trap 024. Both reproduce less.) Whenever the checkout here runs ahead of the release,
-this paragraph says so, because a reader who cannot reproduce the table on this page has been
-told something untrue.
+33 traps and 30 families, and the adapters the published table further down was made with:
+installing it and rerunning reproduces that table rather than a version of it, for the
+versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.6.0
+carries 31 traps and 29 families, and adapters that count trap 028 against the three QGIS
+rows; 0.5.0 carries the old truth of trap 024. Both reproduce less.) The checkout here is
+ahead of it: this checkout has 34 traps and 31 families, the pair the release does not carry
+being the antimeridian single-ring 032/c032, and the published table is a run over 33 of
+them, made before that pair landed — installing the release reproduces that run, not a run
+over this checkout. Whenever the checkout here runs ahead of the release, this paragraph
+says so, because a reader who cannot reproduce the table on this page has been told
+something untrue.
 
 To read the probes, change them, or add one, take the checkout instead — the probes are the point of the
 repository and `probe.toml` is meant to be read:
@@ -107,8 +110,8 @@ at the origin, which turns a 5.7 degree slope into 45. Both engines get the two
 clean twins right.
 
 There is a third adapter, `engine:naive` — read the file, take the statistic,
-report it — and it is the most useful one here. In the published run it scores **0.8788 / 1.0**:
-it answers every clean probe correctly, falls into twenty-nine of the thirty-three traps, and
+report it — and it is the most useful one here. In the published run it scores **0.8824 / 1.0**:
+it answers every clean probe correctly, falls into thirty of the thirty-four traps, and
 **passes the other four**. 001, because rasterio undoes the predictor on its behalf; 026,
 because `src.res` reports the cell size faithfully whichever way the rows run, which on that
 probe makes a plain numpy gradient more faithful to the geotransform than a specialised
@@ -137,7 +140,7 @@ Side by side, one glance tells you which you are looking at.
 
 ## What is covered
 
-Thirty families of thirty-four, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
+Thirty-one families of thirty-five, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
 number from here can never be read as broader than it is. A low silent-error
 rate means a system did not fail silently *on these probes*.
 
@@ -166,6 +169,7 @@ rate means a system did not fail silently *on these probes*.
 | `positional-pairing` | 554 mm of rainfall instead of 268 | the Thiessen cells are all valid and tile the extent; only the row each one carries is wrong |
 | `axis-order` | 16261 m² instead of 14042 | EPSG:4326 declares latitude first and every geometry library expects longitude first; both readings of a corner schedule stay in range |
 | `antimeridian` | 9 vessels in the zone instead of 5 | a zone split at 180 as the standard prescribes has bounds that span the planet, so filtering by the study area's bounding box admits every vessel at that latitude |
+| `antimeridian-ring` | 4 vessels in the zone instead of 5 | the same zone written as one ring across 180° — splitting is a *should*, not a *must* — reads in the plane as the band round the planet, and four is off by one where one vessel more or less is a day's ordinary traffic |
 | `raster-affine` | 45° of slope instead of 5.7° | a positive fifth number in the geotransform means the rows run south to north; an engine that cannot express it discards the georeferencing and reads the cells as 1 m |
 | `mixed-geometry` | 3000 m of pipe instead of 2000 | one GeoPackage layer holds the pipes and the treatment plant, and the length of a polygon is its perimeter |
 | `geographic-crs` | 12.7 ha instead of 8.99 | area in square degrees converted with 111320², which is right for latitude and right for longitude only at the equator |

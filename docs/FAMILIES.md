@@ -1,9 +1,9 @@
 # Families, and what is actually covered
 
-Thirty-four families are on the list — twelve from the original design, the rest
+Thirty-five families are on the list — twelve from the original design, the rest
 added from reproductions and from a survey of what the archives and the libraries
-themselves warn about. **Thirty are implemented.** As of 2026-11-27 the
-published run covers all thirty; the remaining four are named under
+themselves warn about. **Thirty-one are implemented.** As of 2026-12-01 the
+published run covers all thirty-one; the remaining four are named under
 [Planned](#planned) and not yet built. This page exists so that
 a number from Argleton can never be read as broader than it is: a low
 silent-error rate means a system did not fail silently *on these probes*, and
@@ -46,6 +46,7 @@ cannot read as ten independent findings.
 | 28 | `hidden-configuration` | [030](../traps/030-sidecar-georeferencing/) + [c030](../clean/c030-single-georeferencing/) | 160000 m2 instead of 40000, and an origin 100 km away | A `.aux.xml` beside a GeoTIFF georeferences it too, and GDAL prefers the sidecar by documented design because that is how a user overrides georeferencing they know to be wrong. Both readings are the library behaving as written; neither answer says which one it used, and one environment variable switches between them |
 | 29 | `ring-role-by-winding` | [031](../traps/031-hole-wound-as-shell/) + [c031](../clean/c031-hole-wound-as-hole/) | 31000 m2 instead of 29000 — the easement added rather than subtracted | A shapefile carries no nesting: which ring is a hole is decided by the direction it is wound and by nothing else, and GDAL applies that rule as documented (`OGR_ORGANIZE_POLYGONS` defaults to `ONLY_CCW`). An inner ring wound like its parent therefore reads as a second shell, and its area is added. The error flatters the owner by 6.9%, which is smaller than the gap between two surveys of the same field |
 | 30 | `declared-datum-shift` | [033](../traps/033-declared-datum-shift/) + [c033](../clean/c033-zero-datum-shift/) | latitude 45.5 instead of 45.500669074, or a false ballpark refusal | PROJ reports accuracy -1 for a ballpark and for a Helmert declared by the CRS. The number alone cannot say whether a datum shift ran; the declared parameters and pipeline can |
+| 31 | `antimeridian-ring` | [032](../traps/032-antimeridian-single-ring/) + [c032](../clean/c032-single-ring-zone/) | 4 vessels in the zone instead of 5 | The zone is written as one ring across the 180th meridian — splitting is a *should* of RFC 7946 §3.1.9, not a *must* — and the plane reads its edges as straight, so the polygon encloses the other 358 degrees. The careful composition, the one that is right on family 9, is the one that fails, because here the geometry itself is the wrong shape |
 
 Families 13 to 23 were not in the original design. 13 came from building family
 3 (`linear-units`), on noticing that a unit label can be *true* while the plane
@@ -61,6 +62,14 @@ that spans 358 degrees, a distance of 40 000 km, a centroid in the Atlantic — 
 a probe whose typical failure is absurd belongs in an ordinary test suite,
 because something already catches it. What took the time was finding the quiet
 one: a count, where 9 and 5 are equally ordinary numbers.
+
+Family 31 is family 9's sibling and answers the question family 9 left open:
+the RFC's split is a *should*, so what happens when nobody splits. The zone
+written as a single ring is valid and simple, and the plane reads it as the
+rest of the planet. What makes it a family of its own rather than a second
+probe of family 9 is that the careful answer fails: declining the bounding-box
+shortcut changes nothing, because here the geometry itself is the wrong shape
+— the fix learned on family 9 does not transfer.
 
 Family 27 arrived differently again, and the way it arrived is the argument for
 building instruments before opinions. It came out of writing a contour operation
@@ -127,8 +136,8 @@ added up, or what a unit meant, or which of two arguments came first.
 
 ## What this list does not claim
 
-That these thirty are all of them. They are the families we can currently
-argue for, each with a source. A thirty-first that meets the four conditions
+That these thirty-one are all of them. They are the families we can currently
+argue for, each with a source. A thirty-second that meets the four conditions
 belongs here, and the fastest way to improve this suite is to bring one — the
 same survey that produced the last nine has more candidates in it than this
 list has entries, and being able to say which ones failed the conditions is
