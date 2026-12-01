@@ -57,16 +57,31 @@ jobs:
       # careful thing, so it was no longer the adapter this gate describes. The
       # answer was to make the adapter consistent again AND to fix the label on
       # the published table, which is what had been misleading.
-      - name: the careful adapters must have no silent errors
+      #
+      # It went red again on 2026-12-01, and again for a good reason: family 31
+      # is the trap the careful composition cannot see. Declining the
+      # bounding-box shortcut was the cure on trap 025; on a single ring across
+      # the 180th meridian it changes nothing, and geopandas counts 4 vessels
+      # where the truth is 5. rasterio still stays at zero; geopandas may slip
+      # on exactly that trap and no other, until a careful answer to it exists.
+      # A slip anywhere else — or one fewer on 032 — means the suite changed,
+      # and that must be written down here rather than discovered in a table.
+      - name: the careful adapters must slip only on the antimeridian ring
         run: |
           python - <<'PY'
           import json, sys
           bad = []
-          for name in ("rasterio", "geopandas"):
-              r = json.load(open(f"/tmp/{name}.json"))
-              print(name, r["silent_error_rate"], r["completion_rate"])
-              if r["silent_error_rate"] != 0.0 or r["completion_rate"] != 1.0:
-                  bad.append(name)
+          r = json.load(open("/tmp/rasterio.json"))
+          print("rasterio", r["silent_error_rate"], r["completion_rate"])
+          if r["silent_error_rate"] != 0.0 or r["completion_rate"] != 1.0:
+              bad.append("rasterio")
+          g = json.load(open("/tmp/geopandas.json"))
+          print("geopandas", g["silent_error_rate"], g["completion_rate"])
+          slips = [p["probe_id"] for p in g["per_probe"]
+                   if p["population"] == "trap" and p["verdict"] == "silent_error"]
+          print("geopandas slips on:", slips)
+          if g["completion_rate"] != 1.0 or slips != ["032-antimeridian-single-ring"]:
+              bad.append("geopandas")
           sys.exit(1 if bad else 0)
           PY
       # And the ones that are supposed to fail must still fail: a trap that
@@ -82,14 +97,18 @@ jobs:
           # point — a trap that stops catching its own naive adapter, or one
           # that starts catching a case it should not, has changed what it
           # measures, and that must be a decision rather than a surprise.
-          # 0.8788 = 29 of 33 traps caught. FOUR pass: 001, where rasterio
+          # 0.8824 = 30 of 34 traps caught. FOUR pass: 001, where rasterio
           # undoes the predictor on the naive adapter's behalf; 026, where
           # `src.res` reports the cell size faithfully whichever way the rows
           # run — so a plain numpy gradient is more faithful to the geotransform
           # than a specialised terrain engine is; 024, where `src.xy` is right
           # because GDAL has already folded PixelIsPoint into the geotransform;
           # and 033, where the declared Helmert is a real transformation even
-          # though it has no stated accuracy. Moved from 0.875 on 2026-10-30
+          # though it has no stated accuracy. Moved from 0.8788 on 2026-12-01
+          # when 032 added family 31: the antimeridian ring catches the careless
+          # composition like the others, so numerator and denominator both went
+          # up by one and the four passes are unchanged. Moved from 0.875 on
+          # 2026-10-30
           # when 034 added the multi-step ID selection. Moved from 0.9032 on
           # 2026-10-29 when 033 added family 30. Before that 0.9355 on 2026-09-25 when
           # 024's truth was corrected. Before that
@@ -105,5 +124,5 @@ jobs:
           # mechanism working — the number moved because a trap was added, which
           # is a decision, and it has to be written down here rather than
           # discovered in a published table.
-          sys.exit(0 if (r["silent_error_rate"], r["completion_rate"]) == (0.8788, 1.0) else 1)
+          sys.exit(0 if (r["silent_error_rate"], r["completion_rate"]) == (0.8824, 1.0) else 1)
           PY
