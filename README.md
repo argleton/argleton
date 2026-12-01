@@ -39,19 +39,15 @@ machine, so there is nothing to download and nothing to take on trust:
 pip install "argleton[fixtures]"
 ```
 
-The probes ship with the runner, so that is the whole setup — release 0.7.0 carries the
-33 traps and 30 families, and the adapters the published table further down was made with:
+The probes ship with the runner, so that is the whole setup — release 0.8.0 carries the
+34 traps and 31 families, and the adapters the published table further down was made with:
 installing it and rerunning reproduces that table rather than a version of it, for the
-versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.6.0
-carries 31 traps and 29 families, and adapters that count trap 028 against the three QGIS
-rows; 0.5.0 carries the old truth of trap 024. Both reproduce less.)
-The checkout here is ahead of it: this checkout has 34 traps and 31 families,
-the pair the release does not carry being the antimeridian single-ring 032/c032,
-and the published table further down is the run over this checkout — installing
-the release reproduces the previous table, over the 33 traps the release
-carries, not this one. Whenever the checkout here runs ahead of the release,
-this paragraph says so, because a reader who cannot reproduce the table on this
-page has been told something untrue.
+versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.7.0
+carries 33 traps and 30 families — everything but the antimeridian-ring pair 032/c032;
+0.6.0 carries 31 traps and 29 families, and adapters that count trap 028 against the three
+QGIS rows; 0.5.0 carries the old truth of trap 024. They all reproduce less.) Whenever the
+checkout here runs ahead of the release, this paragraph says so, because a reader who
+cannot reproduce the table on this page has been told something untrue.
 
 To read the probes, change them, or add one, take the checkout instead — the probes are the point of the
 repository and `probe.toml` is meant to be read:

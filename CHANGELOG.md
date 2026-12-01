@@ -12,14 +12,42 @@ the suite itself.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-01
+
+One probe pair and the run that covers it. Since 0.7.0 the suite gained its
+thirty-first family, and the careful composition lost its 0.00 to it. 0.8.0
+carries the 34 traps and 31 families of the current run,
+`2026-12-01-trap-032`, and the adapters it was made with. A minor version,
+because a new probe pair changes the rates a rerun gives.
+
+### Added
+
+- **Family 31, `antimeridian-ring`: trap 032 and its clean twin c032.** A
+  survey zone of two degrees by one in Fijian waters, 179°E to 179°W, written
+  as a single ring across the 180th meridian — RFC 7946 §3.1.9's split is a
+  *should*, not a *must*. In the plane the edge from 179° to −179° runs west
+  across 358 degrees, so the polygon covers the band round the planet: the
+  vessel count comes back as 4 where the truth is 5, and not one of the four
+  is a vessel that is really in the zone. First measured in run
+  `2026-12-01-trap-032`, which is the run the table now shows.
+
 ### Changed
 
-- **The current run measures MapSmith 0.13.1**, `2026-11-27-mapsmith-v0-13-1`,
-  after one on 0.13.0 the day before. Each moved one label, and all 594
-  verdicts match the run 0.7.0 was released with. No trap, truth or adapter
-  changed, so 0.7.0 from PyPI still reproduces the table. The section of the
-  run on 0.13.0 says what the first row does not cover: that release corrects
-  a silent error in MapSmith's interpolation, and no family here interpolates.
+- **The careful composition's 0.00 ends, and the table says why.** Declining
+  the bounding-box shortcut was the cure on trap 025; on a single ring across
+  the 180th meridian it changes nothing, so the GeoPandas row moves from 0.00
+  to 0.0588 — one wrong answer in 17 traps, on 032 alone. rasterio's stays at
+  zero. The CI gate that pinned both careful adapters to zero now pins this:
+  rasterio at zero, geopandas slipping on 032 and nowhere else.
+- **The naive baseline pin moves to 0.8824** — the pin doing its job rather
+  than a number being adjusted: the denominator grew when the suite reached
+  thirty-four traps, and the four passes are unchanged.
+- **The current run measures MapSmith 0.13.1.** Between 0.7.0 and this
+  release two runs moved the first row's label through 0.12.2, 0.13.0 and
+  0.13.1 with every verdict unchanged, probe by probe; the section of the run
+  on 0.13.0 in `results/README.md` says what the row does not cover — that
+  release corrects a silent error in MapSmith's interpolation, and no family
+  here interpolates.
 
 ## [0.7.0] - 2026-11-26
 
