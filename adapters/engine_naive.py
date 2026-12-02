@@ -374,3 +374,21 @@ class Adapter:
         return Outcome(answer=abs(Geod(ellps="WGS84").geometry_area_perimeter(
             Polygon(ring)
         )[0]))
+
+    def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
+        import geopandas as gpd
+        import numpy as np
+
+        # Read the layer, force the column to floats, weight by the inverse
+        # squared distance to the middle of the bounds. `to_numpy(dtype=...)`
+        # converts a text column of digits without a word, which is the whole
+        # reason this composition answers the trap correctly by accident.
+        points = gpd.read_file(workdir / probe.arguments[0])
+        values = points[probe.arguments[1]].to_numpy(dtype="float64")
+        coordinates = np.array([[g.x, g.y] for g in points.geometry])
+        minx, miny, maxx, maxy = points.total_bounds
+        distances = np.hypot(
+            coordinates[:, 0] - (minx + maxx) / 2, coordinates[:, 1] - (miny + maxy) / 2
+        )
+        weights = 1.0 / distances**2
+        return Outcome(answer=float((weights * values).sum() / weights.sum()))

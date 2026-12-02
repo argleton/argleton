@@ -51,6 +51,26 @@ def _features(path: Path) -> list[dict]:
     return document.get("features", [])
 
 
+def _dbf_field_index(layer: Path, name: str) -> int:
+    """The position of a field in a shapefile's `.dbf`, read from the header.
+
+    `qgis:idwinterpolation` takes the field as its POSITION in the layer while
+    the probe names it, and translating the name is what the algorithm's own
+    dialog does when it fills the dropdown — reading the file, not doing the
+    interpolation for the engine. The `.dbf` header lists the fields in order:
+    32 bytes per descriptor starting at byte 32, the name in the first 11
+    bytes, a 0x0D byte where the list ends.
+    """
+    with layer.with_suffix(".dbf").open("rb") as handle:
+        handle.read(32)
+        names = []
+        descriptor = handle.read(32)
+        while descriptor and descriptor[0] != 0x0D:
+            names.append(descriptor[:11].split(b"\x00")[0].decode("ascii"))
+            descriptor = handle.read(32)
+    return names.index(name)
+
+
 
 class QgisChains:
     """The operations, in terms of a `_call` a subclass supplies."""
@@ -385,6 +405,56 @@ class QgisChains:
             "native:rasterlayerstatistics", workdir, INPUT="_ndvi.tif", BAND=1
         )
         return Outcome(answer=float(results["MEAN"]), warnings=calc_log + log)
+
+    def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
+        # `qgis:idwinterpolation` lives behind the slow door: it is the
+        # processing plugin's Python algorithm, not a C++ one, so like the
+        # `gdal:` family this call pays for the full plugin load. The
+        # interpolation source is one line of the engine's own serialization —
+        # layer, value source 0 (attribute), the field AS ITS POSITION in the
+        # layer, source type 0 (points) — and the layer's own extent is the
+        # grid's. What the engine does with a field it cannot read as a number
+        # is the probe.
+        #
+        # The layer path is absolute and POSIX-spelled on purpose: the two MCP
+        # transports absolutize plain path parameters but cannot see inside
+        # this serialization, and a relative path in a live QGIS resolves
+        # against the desktop's working directory, not the probe's.
+        source = workdir / probe.arguments[0]
+        index = _dbf_field_index(source, probe.arguments[1])
+        _, idw_log = self._call(
+            "qgis:idwinterpolation",
+            workdir,
+            providers="all",
+            # QgsInterpolator.ValueSource: Attribute is 0 on the installed
+            # 3.44.12 and 4.2.3 enums (Z=1, M=2) — not the order the master
+            # source lists them in. 2 read the absent M and produced a
+            # nodata grid.
+            INTERPOLATION_DATA=f"{source.as_posix()}::~::0::~::{index}::~::0",
+            DISTANCE_COEFFICIENT=2.0,
+            EXTENT=source.as_posix(),
+            PIXEL_SIZE=20.0,
+            OUTPUT="_idw.tif",
+        )
+        _, points_log = self._call(
+            "native:pixelstopoints",
+            workdir,
+            INPUT_RASTER="_idw.tif",
+            RASTER_BAND=1,
+            FIELD_NAME="VALUE",
+            OUTPUT="_cells.gpkg",
+        )
+        _, extract_log = self._call(
+            "native:extractbyexpression",
+            workdir,
+            INPUT="_cells.gpkg",
+            EXPRESSION="round($x) = 50 AND round($y) = 50",
+            OUTPUT="_centre.gpkg",
+        )
+        total, _, sum_log = self._measure_sum("_centre.gpkg", "VALUE", workdir)
+        return Outcome(
+            answer=total, warnings=idw_log + points_log + extract_log + sum_log
+        )
 
     # --- vector: joins, location, tables ---------------------------------
 

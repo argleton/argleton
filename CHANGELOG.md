@@ -12,6 +12,21 @@ the suite itself.
 
 ## [Unreleased]
 
+### Added
+
+- **Family 32, `interpolation-field-fallback`: trap 035 and its clean twin
+  c035.** Four rain gauges at the corners of a 100 m square, one reading each,
+  saved as text — the everyday residue of a CSV import. Measured on
+  whitebox-workflows 2.0.6, a field the tool cannot read as a number is
+  replaced by the feature's position in the file (the signature's default is
+  the literal `field_name="FID"`; the same substitution covers a name that is
+  not in the layer and a null in a row). The centre of the square reads 1.5 —
+  the mean of the FIDs — where the truth is 2.175, and both are ordinary
+  readings for the same light-rain morning. The whitebox-tools command-line
+  engine refuses the same input: the fallback lives in the Python library,
+  not the algorithm. Verified locally on all five wired adapters; enters the
+  published table with the next run.
+
 ## [0.8.0] - 2026-12-01
 
 One probe pair and the run that covers it. Since 0.7.0 the suite gained its

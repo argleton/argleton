@@ -763,6 +763,38 @@ class Adapter:
             warnings=self._warnings(cells) + self._warnings(joined),
         )
 
+    def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
+        import rasterio
+        from mapsmith.engines import whitebox_engine
+
+        # MapSmith exposes `idw_interpolation`, and the field is a required
+        # argument there precisely because the library underneath substitutes
+        # the row number for a field it cannot read. What MapSmith does with a
+        # field that is present but not numeric is the probe — it is the case
+        # the check inside the operation was written for.
+        output = workdir / "_argleton_idw.tif"
+        try:
+            whitebox_engine.idw_interpolation(
+                str(workdir / probe.arguments[0]),
+                str(output),
+                probe.arguments[1],
+                20.0,
+                weight=2.0,
+                radius=1000.0,
+            )
+        except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
+            text = str(exc)
+            if ("not a number" in text or "is not present" in text or "refuses" in text
+                    or "Refusing" in text or "has no CRS" in text):
+                return Outcome(refusal=text)
+            return Outcome(error=f"{type(exc).__name__}: {text}")
+        with rasterio.open(output) as ds:
+            band = ds.read(1, masked=True)
+        return Outcome(
+            answer=float(band[band.shape[0] // 2, band.shape[1] // 2]),
+            warnings=self._warnings(output),
+        )
+
     def op_parcel_area_m2(self, probe: Probe, workdir: Path) -> Outcome:
         import pandas as pd
         from mapsmith.engines import vector

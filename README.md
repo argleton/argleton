@@ -45,7 +45,11 @@ installing it and rerunning reproduces that table rather than a version of it, f
 versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.7.0
 carries 33 traps and 30 families — everything but the antimeridian-ring pair 032/c032;
 0.6.0 carries 31 traps and 29 families, and adapters that count trap 028 against the three
-QGIS rows; 0.5.0 carries the old truth of trap 024. They all reproduce less.) Whenever the
+QGIS rows; 0.5.0 carries the old truth of trap 024. They all reproduce less.) The checkout
+is ahead of the release by one pair: family 32 (`interpolation-field-fallback`,
+trap 035 and twin c035) is built and verified here and ships with the next
+release — so this checkout has 35 traps, and the table below is a run over 34 of them.
+Whenever the
 checkout here runs ahead of the release, this paragraph says so, because a reader who
 cannot reproduce the table on this page has been told something untrue.
 
@@ -137,7 +141,7 @@ Side by side, one glance tells you which you are looking at.
 
 ## What is covered
 
-Thirty-one families of thirty-five, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
+Thirty-two families of thirty-six, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
 number from here can never be read as broader than it is. A low silent-error
 rate means a system did not fail silently *on these probes*.
 
@@ -174,6 +178,7 @@ rate means a system did not fail silently *on these probes*.
 | `grid-registration` | easting 412120, or 412090, instead of 412105 | the file declares `AREA_OR_POINT=Point`; GDAL has already folded it into the geotransform, so an engine that reads the raw tie point lands half a cell one way and code that corrects a second time lands half a cell the other. 15 m on a 30 m DEM, systematic, inside the GPS error of anyone sent to check. The truth here was wrong until 2026-09-25 ([erratum](results/README.md#erratum-2026-09-25-trap-024)) |
 | `hidden-configuration` | 160000 m² instead of 40000 | a sidecar georeferences the same raster and wins by documented precedence; both readings are the library behaving as written, and no answer says which one it used |
 | `ring-role-by-winding` | 31000 m² instead of 29000 | a shapefile carries no nesting, so which ring is a hole is decided by the direction it is wound and by nothing else; an inner ring wound like its parent reads as a second shell and its area is added, flattering the owner by 6.9% |
+| `interpolation-field-fallback` | 1.5 mm of rain instead of 2.175 | a field the library cannot read as a number is replaced by the feature's position in the file, so the surface interpolates the row numbers — and 1.5 sits inside the morning's range, with no gauge reading it and nothing saying where it came from |
 
 ## Results
 

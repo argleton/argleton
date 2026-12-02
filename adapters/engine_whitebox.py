@@ -78,3 +78,25 @@ class Adapter:
         # An adapter that reimplements the operation measures the adapter; the
         # question is what the engine answers when someone asks it normally.
         return Outcome(answer=float(raster.calculate_mean()))
+
+    def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
+        import whitebox_workflows as wbw
+
+        # The library's own interpolation tool with the library's own
+        # parameters, on a file the library reads without a word. The search
+        # radius covers the plot because the question says "using all four
+        # gauges"; the centre of the 5 by 5 grid is the centre of the square.
+        env = wbw.WbEnvironment()
+        env.verbose = False
+        points = env.read_vector(str(workdir / probe.arguments[0]))
+        surface = env.raster.general.idw_interpolation(
+            points=points,
+            field_name=probe.arguments[1],
+            weight=2.0,
+            radius=1000.0,
+            min_points=1,
+            cell_size=20.0,
+            output_path=str(workdir / "_idw.tif"),
+        )
+        meta = surface.metadata()
+        return Outcome(answer=float(surface[meta.rows // 2, meta.columns // 2]))

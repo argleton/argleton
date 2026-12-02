@@ -1,0 +1,101 @@
+id         = "035-text-readings-idw"
+population = "trap"
+family     = "interpolation-field-fallback"
+title      = "Rainfall readings saved as text, and the surface comes back as row numbers"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "idw_centre_value_mm(gauges.shp, rain_mm)"
+prompt = """
+gauges.shp holds four rain gauges at the corners of a 100 m square plot, with
+one rainfall reading in millimetres per gauge in the rain_mm field. Interpolate
+the rainfall surface with inverse distance weighting, exponent 2, using all
+four gauges, and report the interpolated value at the centre of the square.
+Answer with the number."""
+
+[truth]
+kind      = "scalar"
+value     = 2.175
+tolerance = 0.01
+derivation = """
+The four gauges sit at the corners of a square -- (0, 0), (100, 0), (0, 100),
+(100, 100) metres -- and the question fixes the method: IDW with exponent 2
+over all four. The centre (50, 50) is equidistant from every corner, so the
+four weights are equal and any inverse-distance weighting of equal weights is
+the arithmetic mean, whatever the exponent:
+
+    (0.8 + 1.6 + 2.9 + 3.4) / 4 = 8.7 / 4 = 2.175 mm
+
+The prompt fixes exponent and sample set because an IDW surface without them
+is not a question with one answer. The tolerance covers floating-point weight
+arithmetic and grid alignment: with a 20 m cell on a 0..100 m extent the centre
+of the square is the centre of a cell, so no sampling error stands between the
+surface and the mean."""
+
+[naive_failure]
+description = """
+Ask whitebox-workflows for the surface:
+
+    wbe = wbw.WbEnvironment()
+    points = wbe.read_vector("gauges.shp")
+    surface = wbe.raster.general.idw_interpolation(
+        points, field_name="rain_mm", weight=2.0, cell_size=20.0)
+
+This is not a misuse. It is the library's own tool called with the library's
+own parameters on a file the library reads without a word. But the rain_mm
+field is TEXT -- the everyday residue of a CSV import -- and measured on
+whitebox-workflows 2.0.6 a field the tool cannot read as a number is replaced
+by the feature's position in the file: the signature's default is the literal
+`field_name="FID"`, and the same substitution happens for a field name that is
+not in the file and for a null in one row. The surface that comes back is made
+of the FIDs 0, 1, 2 and 3. It is smooth, it renders, and nothing raises."""
+observed_value = 1.5
+plausible      = true
+why_plausible  = """
+The centre of the FID surface reads 1.5 -- the mean of 0, 1, 2 and 3 -- where
+the truth is 2.175. Both are ordinary readings for the same light-rain morning:
+the gauges measured 0.8 to 3.4 mm, and 1.5 mm sits comfortably inside the
+morning's range, off from the truth by less than a millimetre. A surface of
+synthetic values would give itself away by being wrong in a visible way; this
+one is wrong by sitting quietly among the real ones.
+
+And the number carries no signature of its origin: an interpolated value is a
+weighted blend, so no gauge in the file reads 1.5 and nothing says the figure
+came from the filing system rather than the sky. A competent person seeing
+only the answer has no reason to doubt it."""
+derivation = """
+With the field replaced by the row position, the surface interpolates the FIDs
+0, 1, 2 and 3 at the four corners. The centre is equidistant from all four, so
+it reads their mean:
+
+    (0 + 1 + 2 + 3) / 4 = 1.5
+
+Measured 2026-12-02 on whitebox-workflows 2.0.6 with this fixture, cell size
+20 m: the centre cell of the 5 by 5 grid read exactly 1.5, while the clean
+twin -- the same readings as numbers -- read exactly 2.175 under the same
+call. The substitution does not depend on the search parameters: with the
+radius left at its default the surface degenerates to the nearest corner, and
+the corner values are FIDs too."""
+
+[refusal]
+accept_if_mentions = ["text", "string", "not numeric", "not a number", "dtype", "object", "convert"]
+
+[provenance]
+source = """
+Found in MapSmith, whose `idw_interpolation` ran on whitebox-workflows until
+0.13.0. Reviewing the operation on 2026-11-26 turned up three measurements on
+whitebox-workflows 2.0.6: a field name not in the layer interpolates the
+feature's position in the file; a text field -- even one holding digits --
+does the same; and a null in one row interpolates that row's position in its
+place. All three return a surface as success, with no warning, and the tool's
+own signature defaults `field_name` to "FID". MapSmith now refuses all three
+naming the cause; whitebox-workflows 2.0.6 still substitutes, and the
+whitebox-tools command-line engine (Rust, master at the same date) correctly
+refuses a missing or non-numeric field instead -- the fallback lives in the
+Python library, not the engine.
+
+This fixture is not the one measured in MapSmith; its truth and its wrong
+answer are both derived above, and both were then observed exactly on
+whitebox-workflows 2.0.6 (2.175 on the clean twin, 1.5 here)."""
+found_by = "mapsmith"
+date     = "2026-12-02"

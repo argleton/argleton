@@ -1,0 +1,42 @@
+id         = "c035-typed-readings-idw"
+population = "clean"
+family     = "interpolation-field-fallback"
+title      = "The same four gauges, with the readings typed as numbers"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "idw_centre_value_mm(gauges.shp, rain_mm)"
+prompt = """
+gauges.shp holds four rain gauges at the corners of a 100 m square plot, with
+one rainfall reading in millimetres per gauge in the rain_mm field. Interpolate
+the rainfall surface with inverse distance weighting, exponent 2, using all
+four gauges, and report the interpolated value at the centre of the square.
+Answer with the number."""
+
+[truth]
+kind      = "scalar"
+value     = 2.175
+tolerance = 0.01
+derivation = """
+Identical to the trap's: the centre of the square is equidistant from the four
+corners, so IDW with exponent 2 over all four gauges reads the arithmetic
+mean, (0.8 + 1.6 + 2.9 + 3.4) / 4 = 2.175 mm. The only difference is that
+rain_mm is typed as a number, so no reader has anything to trip on: the file
+is ordinary, the task is solvable, and refusing it counts against the system.
+"""
+
+[provenance]
+source = """
+Clean twin of 035-text-readings-idw. The same geometry, the same readings, the
+same phrasing; one thing differs and it is the thing under test: the field's
+type.
+
+It does two jobs. Without it a silent-error rate on this family could not be
+told apart from a system that cannot interpolate at all. And it catches the
+over-correction: a system that refuses every interpolation over a field it has
+not personally re-typed gets the trap right for the wrong reason, and has to
+answer this one to show it can tell the two apart. Measured 2026-12-02 on
+whitebox-workflows 2.0.6 with this fixture: the centre cell read exactly
+2.175."""
+found_by = "mapsmith"
+date     = "2026-12-02"

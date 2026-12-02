@@ -361,3 +361,36 @@ class Adapter:
         return Outcome(answer=abs(Geod(ellps="WGS84").geometry_area_perimeter(
             Polygon(ring)
         )[0]))
+
+    def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
+        import geopandas as gpd
+        import numpy as np
+        import pandas as pd
+
+        # A column of readings is not the readings until its type says so: a
+        # CSV import leaves them as text, and interpolating text means the
+        # engine interpolates something else instead. Convert explicitly and
+        # refuse whatever does not convert, rather than let it drop or become
+        # a row number downstream.
+        points = gpd.read_file(workdir / probe.arguments[0])
+        field = probe.arguments[1]
+        if points.crs is None:
+            return Outcome(refusal="the layer declares no CRS, so distances are not distances")
+        if points.crs.is_geographic:
+            return Outcome(
+                refusal="the layer is in a geographic CRS, where an inverse-distance "
+                "weight would be computed in degrees"
+            )
+        values = pd.to_numeric(points[field], errors="coerce").to_numpy(dtype="float64")
+        if not np.isfinite(values).all():
+            return Outcome(
+                refusal=f"the field {field!r} holds values that are not numbers, "
+                "and an interpolation of them would interpolate something else"
+            )
+        coordinates = np.array([[g.x, g.y] for g in points.geometry])
+        minx, miny, maxx, maxy = points.total_bounds
+        distances = np.hypot(
+            coordinates[:, 0] - (minx + maxx) / 2, coordinates[:, 1] - (miny + maxy) / 2
+        )
+        weights = 1.0 / distances**2
+        return Outcome(answer=float((weights * values).sum() / weights.sum()))

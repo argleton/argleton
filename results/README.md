@@ -12,9 +12,10 @@ family with several probes cannot read as several independent findings.
 ## What these numbers do not say
 
 This section is at the top rather than the bottom on purpose, and it grows with
-the suite. Thirty-one families of thirty-five are implemented
+the suite. Thirty-two families of thirty-six are implemented
 ([FAMILIES.md](../docs/FAMILIES.md)), and since 2026-09-02 the published run
-covers all of the implemented ones. The other four are named there and not yet
+covers all of the implemented ones — family 32, built on 2026-12-02, is verified
+and enters with the next run. The remaining four are named there and not yet
 built. The older sections below were produced on fewer: read each
 section's family count rather than this page's.
 
