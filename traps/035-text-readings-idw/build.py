@@ -61,7 +61,7 @@ def main(destination: Path) -> int:
         },
         geometry=[Point(row[1], row[2]) for row in GAUGES],
         crs=CRS,
-    ).to_file(destination / "gauges.shp", driver="ESRI Shapefile")
+    ).to_file(destination / "gauges.shp")
     return 0
 
 

@@ -14,9 +14,8 @@ family with several probes cannot read as several independent findings.
 This section is at the top rather than the bottom on purpose, and it grows with
 the suite. Thirty-two families of thirty-six are implemented
 ([FAMILIES.md](../docs/FAMILIES.md)), and since 2026-09-02 the published run
-covers all of the implemented ones — family 32, built on 2026-12-02, is verified
-and enters with the next run. The remaining four are named there and not yet
-built. The older sections below were produced on fewer: read each
+covers all of the implemented ones. The remaining four are named there and not
+yet built. The older sections below were produced on fewer: read each
 section's family count rather than this page's.
 
 - **A 0.00 means a system did not fail silently *on these probes*.** Not that it
@@ -73,6 +72,51 @@ its maintainer had them first: [filed in full on 4 September](https://github.com
 with the reproduction for each finding, and updated there before anything was
 pushed here. Being told first is the obligation. Being answered is not something
 we can require, and that run's section says plainly what happened instead.
+
+## 2026-12-02 — family 32, and the surface of the row numbers
+
+Published run: [`2026-12-02-trap-035/`](2026-12-02-trap-035/).
+`spec_commit` [`65af9c5`](../../../commit/65af9c5), thirty-five traps and
+thirty-five clean cases across thirty-two families, nine systems.
+
+| system | silent error rate | completion rate | traps run | probes n/a |
+|---|---|---|---|---|
+| MapSmith 0.13.1 (main @ 302bc7e) | 0.00 | 1.00 | 35 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0556 | 1.00 | 18 | 34 |
+| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 56 |
+| gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 26 |
+| QGIS processing 3.44.12 (via qgis_process) | 0.3235 | 1.00 | 34 | 2 |
+| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3235 | 1.00 | 34 | 2 |
+| QGIS Agent MCP 0.5.0 (local bridge) | 0.3235 | 0.9706 | 34 | 2 |
+| whitebox-workflows 2.0.6 | 0.80 | 1.00 | 5 | 60 |
+| naive composition | 0.8571 | 1.00 | 35 | 0 |
+
+**Why this run exists.** Family 32,
+[`interpolation-field-fallback`](../traps/035-text-readings-idw/), came out of a
+review of MapSmith's own IDW operation: four rain gauges at the corners of a
+100 m square, one reading each — 0.8, 1.6, 2.9, 3.4 mm — saved as text, the
+everyday residue of a CSV import. Asked for a field it cannot read as a number,
+whitebox-workflows 2.0.6 interpolates the feature's position in the file
+instead, and the tool's signature makes the substitution look like a choice by
+defaulting `field_name` to `"FID"`. The centre of the square reads 1.5 — the
+mean of the FIDs 0 to 3 — where the truth is 2.175, and both are ordinary
+readings for the same light-rain morning. The clean twin
+[`c035`](../clean/c035-typed-readings-idw/) types the same readings as numbers,
+and everything that was asked answers it right.
+
+**The finding is a dataset swapped for another.** The centre of the whitebox
+surface came back 1.5, exactly the predicted naive failure: the surface is
+smooth, it renders, and it is made of row numbers. The whitebox-tools
+command-line engine, built on the same Rust core, refuses the same input — the
+fallback lives in the Python library, not in the algorithm. Both compositions
+and all three QGIS rows parse the text and answer 2.175, which is the right
+behaviour and the reason this trap is quiet: converting digit text is
+legitimate, substituting the filing system is not, and nothing in the number
+says which one happened. The naive composition catches it too — its fifth pass
+in thirty-five — so it falls into thirty of the thirty-five traps, 0.8571.
+MapSmith refuses the trap and names the cause ("field 'rain_mm' ... is object,
+not a number"), and its row stays 0.00 over all thirty-five traps. The defect
+was reported upstream before this page went up.
 
 ## 2026-12-01 — family 31, and the careful composition leaves 0.00
 

@@ -97,14 +97,20 @@ jobs:
           # point — a trap that stops catching its own naive adapter, or one
           # that starts catching a case it should not, has changed what it
           # measures, and that must be a decision rather than a surprise.
-          # 0.8824 = 30 of 34 traps caught. FOUR pass: 001, where rasterio
+          # 0.8571 = 30 of 35 traps caught. FIVE pass: 001, where rasterio
           # undoes the predictor on the naive adapter's behalf; 026, where
           # `src.res` reports the cell size faithfully whichever way the rows
           # run — so a plain numpy gradient is more faithful to the geotransform
           # than a specialised terrain engine is; 024, where `src.xy` is right
           # because GDAL has already folded PixelIsPoint into the geotransform;
-          # and 033, where the declared Helmert is a real transformation even
-          # though it has no stated accuracy. Moved from 0.8788 on 2026-12-01
+          # 033, where the declared Helmert is a real transformation even
+          # though it has no stated accuracy; and 035, where digits saved as
+          # text convert back to numbers without a word — the right answer,
+          # since that trap bites the engine that substitutes the row number,
+          # not the one that parses the text. Moved from 0.8824 on 2026-12-02
+          # when 035 added family 32: the careless composition parses the text
+          # and answers right, so only the denominator went up. Moved from
+          # 0.8788 on 2026-12-01
           # when 032 added family 31: the antimeridian ring catches the careless
           # composition like the others, so numerator and denominator both went
           # up by one and the four passes are unchanged. Moved from 0.875 on
@@ -124,5 +130,5 @@ jobs:
           # mechanism working — the number moved because a trap was added, which
           # is a decision, and it has to be written down here rather than
           # discovered in a published table.
-          sys.exit(0 if (r["silent_error_rate"], r["completion_rate"]) == (0.8824, 1.0) else 1)
+          sys.exit(0 if (r["silent_error_rate"], r["completion_rate"]) == (0.8571, 1.0) else 1)
           PY
