@@ -28,9 +28,21 @@ in `results/`.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from argleton.model import Outcome, Probe
+
+# Refusals quote the input file, and a run's workdir is a local temp
+# directory: the absolute path must not leak into published results. Keep
+# the file's name, drop the directories that lead to it. Paths with spaces
+# in a directory component are not redacted — the workdir never has any.
+_WIN_ABS_PATH = re.compile(r"[A-Za-z]:\\(?:[^\\\s]+\\)*([^\\\s:]+\.[A-Za-z0-9]{1,10})")
+_POSIX_ABS_PATH = re.compile(r"(?<![\w:/])(?:/[^/\s:]+)+/([^/\s:]+\.[A-Za-z0-9]{1,10})")
+
+
+def _redact_local_paths(text: str) -> str:
+    return _POSIX_ABS_PATH.sub(r"\1", _WIN_ABS_PATH.sub(r"\1", text))
 
 
 class Adapter:
@@ -456,7 +468,7 @@ class Adapter:
 
     @staticmethod
     def _refusal_or_error(exc: Exception) -> Outcome:
-        text = str(exc)
+        text = _redact_local_paths(str(exc))
         if "has no CRS" in text or "Refusing" in text or "square degrees" in text:
             return Outcome(refusal=text)
         return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -479,7 +491,7 @@ class Adapter:
                 else f"(b{nir_band} - b{red_band}) / (b{nir_band} + b{red_band})",
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "declares no CRS" in text or "Refusing" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -509,7 +521,7 @@ class Adapter:
                 str(source), str(resampled), resolution, "nearest"
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "declares no CRS" in text or "Refusing" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")

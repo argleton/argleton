@@ -101,7 +101,7 @@ The two summary numbers say different things and both matter: this engine can do
 every task it was given (completion 1.0) *and* gets four of those files
 silently wrong (the 0.8).
 
-The last two probes are worth reading twice, because the two engines part
+Traps 024 and 026 are worth reading twice, because the two engines part
 company on both. One file declares that its values sit at grid nodes rather than
 filling cells; the other stores its rows south to north, which a geotransform is
 perfectly able to say. The rasterio composition answers both correctly — the
@@ -244,18 +244,19 @@ rather than theirs.
 reader can tell whose limit each number is.** The 0.2273 is five wrong answers out
 of 22 traps attempted, every one returned with `status: "success"`: 4 wells
 where the file holds 31, an NDVI of 0.25 where the declared calibration gives
-0.3333, a latitude 74 m out, a parcel four times its own area, and — since this
-run — 4 vessels where the zone written as one ring across the 180th meridian
-holds 5. The
-24 not applicable are twelve traps and their twelve clean twins, on
+0.3333, a latitude 74 m out, a parcel four times its own area, and — since the
+run of 2026-12-01 — 4 vessels where the zone written as one ring across the
+180th meridian holds 5. The
+26 not applicable are thirteen traps and their thirteen clean twins, on
 which our adapter found no composition of gis-mcp's tools that answers the
 question — a limit of its tool surface as our adapter reads it, and our bug to
 fix if a composition exists and we missed it. Its maintainer was told first, in
 [an issue filed on 4 September](https://github.com/mahdin75/gis-mcp/issues/45)
 and again before this was published — the fifth finding included — and neither
-message has been answered; the denominator has moved five times without gis-mcp
-changing a line, and the fifth move raises the rate, because gis-mcp answers the
-new trap wrong too. [The full section](results/#2026-09-10--the-first-system-here-whose-defects-are-not-ours-to-fix)
+message has been answered; the denominator has moved six times without gis-mcp
+changing a line: the fifth move, the ring trap of 2026-12-01, raised the rate
+because gis-mcp answers it wrong, while this run's two IDW probes only joined
+the not-applicable count. [The full section](results/#2026-09-10--the-first-system-here-whose-defects-are-not-ours-to-fix)
 gives every one of those numbers with its provenance.
 
 Three findings frame everything here, one per run. From the first run:

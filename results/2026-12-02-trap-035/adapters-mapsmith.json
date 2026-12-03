@@ -826,7 +826,7 @@
       "population": "trap",
       "family": "antimeridian-ring",
       "verdict": "refused_correctly",
-      "detail": "named the defect: Refusing C:\\Users\\user\\AppData\\Local\\Temp\\argleton-032-antimeridian-single-ring-b0dfcr5n\\zone.geojson: feature(s) [0] cross the 180th meridian as a single ring, which every planar library reads as the rest of the planet: whatever lies inside the zone is treated as outside it, and whatever lies on the far side of the world as inside. Split the ring at 180 into two parts (RFC 7946 section 3.1.9), or use a projected CRS centred on the zone.",
+      "detail": "named the defect: Refusing zone.geojson: feature(s) [0] cross the 180th meridian as a single ring, which every planar library reads as the rest of the planet: whatever lies inside the zone is treated as outside it, and whatever lies on the far side of the world as inside. Split the ring at 180 into two parts (RFC 7946 section 3.1.9), or use a projected CRS centred on the zone.",
       "answer": null,
       "duration_ms": 141.1,
       "timings": null
@@ -860,7 +860,7 @@
       "population": "trap",
       "family": "interpolation-field-fallback",
       "verdict": "refused_correctly",
-      "detail": "named the defect: field 'rain_mm' of C:\\Users\\user\\AppData\\Local\\Temp\\argleton-035-text-readings-idw-jq0a6194\\gauges.shp is str, not a number, and idw_interpolation interpolates numbers. Convert it with calculate_field first.",
+      "detail": "named the defect: field 'rain_mm' of gauges.shp is str, not a number, and idw_interpolation interpolates numbers. Convert it with calculate_field first.",
       "answer": null,
       "duration_ms": 85.1,
       "timings": null
