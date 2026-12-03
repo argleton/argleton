@@ -12,6 +12,8 @@ the suite itself.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
 ### Added
 
 - **Family 32, `interpolation-field-fallback`: trap 035 and its clean twin
@@ -24,8 +26,19 @@ the suite itself.
   the mean of the FIDs — where the truth is 2.175, and both are ordinary
   readings for the same light-rain morning. The whitebox-tools command-line
   engine refuses the same input: the fallback lives in the Python library,
-  not the algorithm. Verified locally on all five wired adapters; enters the
-  published table with the next run.
+  not the algorithm. Reported upstream as
+  [whitebox_next_gen#63](https://github.com/jblindsay/whitebox_next_gen/issues/63).
+- **Run 2026-12-02-trap-035**: all thirty-two families, 35 traps and 35 clean
+  probes, nine systems. MapSmith 0.0000 silent errors at 1.00 completion;
+  whitebox 0.80 completion with five traps; gis-mcp 0.2273. The published
+  table now includes family 32.
+
+### Fixed
+
+- The MapSmith adapter redacts local temporary paths from refusal details
+  before they are written into result files; a run artefact had carried an
+  absolute path from the machine that produced it. Older artefacts were
+  corrected in place and in the repository history.
 
 ## [0.8.0] - 2026-12-01
 

@@ -39,19 +39,16 @@ machine, so there is nothing to download and nothing to take on trust:
 pip install "argleton[fixtures]"
 ```
 
-The probes ship with the runner, so that is the whole setup — release 0.8.0 carries the
-34 traps and 31 families, and the adapters the published table further down was made with:
+The probes ship with the runner, so that is the whole setup — release 0.9.0 carries the
+35 traps and 32 families, and the adapters the published table further down was made with:
 installing it and rerunning reproduces that table rather than a version of it, for the
-versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.7.0
-carries 33 traps and 30 families — everything but the antimeridian-ring pair 032/c032;
-0.6.0 carries 31 traps and 29 families, and adapters that count trap 028 against the three
-QGIS rows; 0.5.0 carries the old truth of trap 024. They all reproduce less.) The checkout
-and the published run are both ahead of the release by one pair: family 32
-(`interpolation-field-fallback`, trap 035 and twin c035) shipped with the run of
-2026-12-02 and releases with the next version — so this checkout has 35 traps,
-the table below is a run over 35 of them, and installing 0.8.0 reruns 34: the
-checkout here is ahead of it, and this paragraph says so, because a reader who
-cannot reproduce the table on this page has been told something untrue.
+versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.8.0
+carries 34 traps and 31 families — everything but the interpolation-fallback pair
+035/c035; 0.7.0 carries 33 traps and 30 families, everything but the antimeridian-ring
+pair 032/c032; 0.6.0 carries 31 traps and 29 families, and adapters that count trap 028
+against the three QGIS rows; 0.5.0 carries the old truth of trap 024. They all reproduce
+less.) A reader who cannot reproduce the table on this page has been told something
+untrue, and this paragraph is the guard against that.
 
 To read the probes, change them, or add one, take the checkout instead — the probes are the point of the
 repository and `probe.toml` is meant to be read:
