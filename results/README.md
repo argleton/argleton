@@ -58,7 +58,7 @@ section's family count rather than this page's.
   pixel centre — for a cell corner, and lands a whole cell out. [The trap's own
   page](../traps/024-pixel-is-point/README.md) has the bytes and the arithmetic.
   Filing it is a debt of ours. The fourth, `035-text-readings-idw`, was
-  [reported upstream](https://github.com/jblindsay/whitebox_next_gen/issues/TBD)
+  [reported upstream](https://github.com/jblindsay/whitebox_next_gen/issues/63)
   with the run of 2026-12-02: asked for a field it cannot read as a number, the
   library interpolates the feature's position in the file instead. The rest of
   what is on this page is software behaving as documented.
