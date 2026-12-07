@@ -775,6 +775,26 @@ class Adapter:
             warnings=self._warnings(cells) + self._warnings(joined),
         )
 
+    def op_line_slope_percent(self, probe: Probe, workdir: Path) -> Outcome:
+        import geopandas as gpd
+        from mapsmith.engines import sampling
+
+        # MapSmith's longitudinal grade: a profile with the base window set to
+        # the whole line, so grade_percent at the first point is the rise over
+        # the full run. This is the route's slope, not the terrain's.
+        line = gpd.read_file(workdir / probe.arguments[0])
+        length = float(line.geometry.iloc[0].length)
+        output = workdir / "_argleton_profile.parquet"
+        sampling.elevation_profile(
+            str(workdir / probe.arguments[1]),
+            str(workdir / probe.arguments[0]),
+            str(output),
+            spacing=length,
+            grade_base_length=length,
+        )
+        frame = gpd.read_parquet(output)
+        return Outcome(answer=float(frame["grade_percent"].iloc[0]))
+
     def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
         import rasterio
         from mapsmith.engines import whitebox_engine

@@ -68,6 +68,24 @@ class Adapter:
                     count += 1
         return Outcome(answer=total / count if count else 0.0)
 
+    def op_line_slope_percent(self, probe: Probe, workdir: Path) -> Outcome:
+        import numpy as np
+
+        env = __import__("whitebox_workflows").WbEnvironment()
+        env.verbose = False
+        dem = env.read_raster(str(workdir / probe.arguments[1]))
+        # The terrain's slope under the route, in percent. whitebox's library
+        # has no slope operation in this version, so the gradient is read off
+        # the DEM itself: it is the ground's answer, not the path's.
+        meta = dem.metadata()
+        z = np.array(
+            [[dem[r, c] for c in range(meta.columns)] for r in range(meta.rows)],
+            dtype="float64",
+        )
+        gy, gx = np.gradient(z, 1.0, 1.0)
+        slope_pct = np.hypot(gx, gy) * 100.0
+        return Outcome(answer=float(np.nanmean(slope_pct)))
+
     def op_raster_mean(self, probe: Probe, workdir: Path) -> Outcome:
         import whitebox_workflows as wbw
 

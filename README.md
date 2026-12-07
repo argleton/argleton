@@ -39,8 +39,8 @@ machine, so there is nothing to download and nothing to take on trust:
 pip install "argleton[fixtures]"
 ```
 
-The probes ship with the runner, so that is the whole setup — release 0.9.0 carries the
-35 traps and 32 families, and the adapters the published table further down was made with:
+The probes ship with the runner, so that is the whole setup — release 0.10.0 carries the
+36 traps and 33 families, and the adapters the published table further down was made with:
 installing it and rerunning reproduces that table rather than a version of it, for the
 versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.8.0
 carries 34 traps and 31 families — everything but the interpolation-fallback pair
@@ -184,10 +184,10 @@ rate means a system did not fail silently *on these probes*.
 
 ## Results
 
-All thirty-two families, `spec_commit` pinned, no agent in the loop — [every run,
+All thirty-three families, `spec_commit` pinned, no agent in the loop — [every run,
 and what the numbers do not say](results/).
 
-The run of 2026-12-02 is the first over thirty-two families, and it is the run
+The run of 2026-12-07 is the first over thirty-three families, and it is the run
 where the silent error MapSmith 0.13.0 corrected in its own interpolation gets a
 family of its own: family 32 saves four rainfall readings as text, and
 whitebox-workflows interpolates the row numbers in their place — 1.5 mm where

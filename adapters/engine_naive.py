@@ -357,6 +357,18 @@ class Adapter:
             return Outcome(error="no Thiessen cell contains the site")
         return Outcome(answer=float(hit[field].iloc[0]))
 
+    def op_line_slope_percent(self, probe: Probe, workdir: Path) -> Outcome:
+        import numpy as np
+        import rasterio
+
+        with rasterio.open(workdir / probe.arguments[1]) as src:
+            z = src.read(1).astype("float64")
+        # The gradient magnitude of the ground in percent: the slope of the
+        # terrain under the route, not the longitudinal slope along it.
+        gy, gx = np.gradient(z, 1.0, 1.0)
+        slope_pct = np.hypot(gx, gy) * 100.0
+        return Outcome(answer=float(np.nanmean(slope_pct)))
+
     def op_parcel_area_m2(self, probe: Probe, workdir: Path) -> Outcome:
         import csv
 

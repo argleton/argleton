@@ -1,6 +1,6 @@
 # Families, and what is actually covered
 
-Thirty-six families are on the list — twelve from the original design, the rest
+Thirty-seven families are on the list — twelve from the original design, the rest
 added from reproductions and from a survey of what the archives and the libraries
 themselves warn about. **Thirty-two are implemented.** As of 2026-12-02 the
 published run covers all thirty-two; the remaining four are named under
@@ -38,6 +38,7 @@ cannot read as ten independent findings.
 | 22 | `aggregation-weighting` | [017](../traps/017-aggregation-weighting/) + [c017](../clean/c017-equal-populations/) | 13.67% unemployment instead of 1.38% | Averaging rates treats a town of a thousand as equal to a city of a hundred thousand, and both figures describe a plausible region |
 | 23 | `tabular-join` | [018](../traps/018-join-key-typing/) + [c018](../clean/c018-plain-keys/), [020](../traps/020-join-cardinality/) + [c020](../clean/c020-one-owner-each/) | 62000 people instead of 100000; 65000 m² of land instead of 50000 | A CSV reader turns "001" into 1 and four municipalities leave the join silently; a one-to-many join multiplies the land and the sum counts it twice |
 | 9 | `antimeridian` | [025](../traps/025-antimeridian-zone/) + [c025](../clean/c025-single-hemisphere-zone/) | 9 vessels in the zone instead of 5 | The zone is split at 180 exactly as RFC 7946 3.1.9 says to split it, so its bounds are (-180, ..., 180, ...) — a band round the planet — and the standard's own inverted-bbox convention has no representation in any planar geometry library. A count arrives with no unit and no magnitude to check |
+| 33 | `directional-slope` | [036](../traps/036-terrain-slope-as-line-slope/) + [c036](../clean/c036-slope-parallel-to-max-slope/) | 2.00% instead of 1.41% | The route's slope is answered with the terrain's own slope: same unit, an ordinary number, and nothing says the two differ — except when the route is oblique to the maximum gradient, which is exactly where the clean twin proves the tool is not at fault |
 | 2 | `geographic-crs` | [028](../traps/028-degrees-as-metres/) + [c028](../clean/c028-projected-field/) | 12.7 ha instead of 8.99 | GeoJSON is defined on WGS 84, so area comes back in square degrees and has to be converted — and the factor everybody knows, 111320, is right for latitude and right for longitude only at the equator. The library's own warning points at the conversion that is the trap |
 | 5 | `empty-result` | [029](../traps/029-difference-order/) + [c029](../clean/c029-coincident-boundaries/) | 0 m² workable instead of 160000 | Difference is not commutative and both orders are valid questions. An empty result reads as a finding rather than a failure — *no part of the licence lies outside the reserve* is a sentence a board acts on |
 | 8 | `mixed-geometry` | [027](../traps/027-mixed-geometry/) + [c027](../clean/c027-lines-only/) | 3000 m of pipe instead of 2000 | A GeoPackage layer may hold more than one geometry type, and `length` on a polygon is its perimeter. Every individual asset is still correct, so a spot check of the data confirms the data |
@@ -149,7 +150,7 @@ added up, or what a unit meant, or which of two arguments came first.
 
 ## What this list does not claim
 
-That these thirty-two are all of them. They are the families we can currently
+That these thirty-three are all of them. They are the families we can currently
 argue for, each with a source. A thirty-third that meets the four conditions
 belongs here, and the fastest way to improve this suite is to bring one — the
 same survey that produced the last nine has more candidates in it than this

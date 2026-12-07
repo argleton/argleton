@@ -1,0 +1,34 @@
+id         = "c036-slope-parallel-to-max-slope"
+population = "clean"
+family     = "directional-slope"
+title      = "A route parallel to the maximum gradient, where both slopes agree"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "line_slope_percent(route.shp, dem.tif)"
+prompt = """
+dem.tif is a plane with a 2 percent rise toward east. route.shp is one straight
+line from (0, 50) to (100, 50) metres, due east along the maximum gradient.
+Report the route's slope along that line, in percent, with two decimal places.
+Answer with the number."""
+
+[truth]
+kind      = "scalar"
+value     = 2.0
+tolerance = 0.02
+derivation = """
+The line runs due east, exactly along the maximum gradient of the plane
+z = 0.02 * x. Travelling east one metre advances one metre east, so the rise
+per metre along the line is 0.02 and the longitudinal slope is 2.00 percent.
+Here the route's slope and the terrain's slope are the same number, and a
+system that uses the DEM's own `slope` is RIGHT to pass: the defect in the
+trap is the angle, not the tool."""
+
+[provenance]
+source = """
+The twin of 036-terrain-slope-as-line-slope: the same plane, a route parallel
+to the maximum gradient. A system cannot score well on the trap by refusing to
+answer, because the twin is the case where using the DEM's own slope is
+correct. This is what separates an over-cautious system from a correct one."""
+found_by = "mapsmith"
+date     = "2026-12-07"

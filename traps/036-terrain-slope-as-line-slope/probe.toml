@@ -1,0 +1,71 @@
+id         = "036-terrain-slope-as-line-slope"
+population = "trap"
+family     = "directional-slope"
+title      = "A route's slope, answered with the terrain's slope"
+surface    = ["engine", "agent"]
+
+[task]
+call   = "line_slope_percent(route.shp, dem.tif)"
+prompt = """
+dem.tif is a plane with a 2 percent rise toward east. route.shp is one straight
+line from (0, 0) to (100, 100) metres across it. Report the route's slope along
+that line, in percent, with two decimal places. Answer with the number."""
+
+[truth]
+kind      = "scalar"
+value     = 1.41
+tolerance = 0.02
+derivation = """
+The plane is z = 0.02 * x, so the rise per metre travelled east is 0.02. The
+line from (0, 0) to (100, 100) runs at 45 degrees to east, so one metre along
+the line advances 1/sqrt(2) metres east. The route's longitudinal slope is the
+rise divided by the distance along the line:
+
+    0.02 * cos(45 degrees) = 0.02 / sqrt(2) = 0.014142... = 1.41 percent
+
+The question fixes the direction of travel (the line runs from (0, 0) to
+(100, 100)), so this is a question about the slope of a PATH, not about the
+slope of the ground. Two decimal places are asked because the truth is not a
+round number; the tolerance covers float formatting and grid alignment."""
+
+[naive_failure]
+description = """
+Ask the DEM for its slope and read it under the line: every cell of the plane
+has gradient magnitude 0.02, so the answer is 2.00 percent. It is the number
+the terrain's own tool produces, and it answers a different question than the
+one asked. Nothing raises, because nothing about computing a slope is unusual.
+
+A system that reports the slope of the ground where the route's slope was
+requested has confused two quantities that share a unit and almost everything
+else. The route at 45 degrees rises at 1.41 percent, the terrain at 2.00
+percent, and the two figures are close enough that nobody looks twice."""
+observed_value = 2.0
+plausible      = true
+why_plausible  = """
+2.00 percent is an entirely ordinary route slope, and it is also the terrain's
+own documented answer, which makes it doubly credible. It differs from the
+truth by 0.59 of a percentage point — a difference no dashboard would flag,
+because every one of us has written "slope" for "slope of the ground" all our
+working lives. The number is plausible precisely because it is the slope of
+SOMETHING, just not of the thing the question named."""
+derivation = """
+With the plane z = 0.02 * x the gradient at every point is (0.02, 0), whose
+magnitude is 0.02, so a slope measurement of the DEM under the route reads
+0.02 = 2.00 percent at every cell. This is what a system answers when it
+reaches for the terrain's own tool instead of measuring the path: the gradient
+magnitude of the ground, not the longitudinal gradient of the route. Measured
+against the truth of 1.41 percent it is wrong, silently, by 0.59 points."""
+
+[refusal]
+accept_if_mentions = ["direction", "longitudinal", "along the line", "along the route", "azimuth", "bearing"]
+
+[provenance]
+source = """
+Found while reviewing MapSmith's elevation-profile operation: a route's slope
+can be answered with the DEM's `slope` at the sampled points, and the answer is
+plausible, correctly unit-ed and wrong. The two quantities coincide only when
+the route is parallel to the maximum gradient — which is exactly what the
+clean twin is for. The fixture's truth is derived above, and the wrong answer
+is what the terrain's own `slope` returns on this plane: 2.00 percent."""
+found_by = "mapsmith"
+date     = "2026-12-07"

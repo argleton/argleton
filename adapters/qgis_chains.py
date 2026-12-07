@@ -406,6 +406,24 @@ class QgisChains:
         )
         return Outcome(answer=float(results["MEAN"]), warnings=calc_log + log)
 
+    def op_line_slope_percent(self, probe: Probe, workdir: Path) -> Outcome:
+        import math
+
+        # `native:slope` answers in degrees on this QGIS build; the probe asks
+        # percent, so convert with tan. It is the ground's gradient, not the
+        # route's: that is the failure the trap measures.
+        _, slope_log = self._call(
+            "native:slope", workdir, INPUT=probe.arguments[1], Z_FACTOR=1, OUTPUT="_slope.tif"
+        )
+        results, stats_log = self._call(
+            "native:rasterlayerstatistics", workdir, INPUT="_slope.tif", BAND=1
+        )
+        degrees = float(results["MEAN"])
+        return Outcome(
+            answer=math.tan(math.radians(degrees)) * 100.0,
+            warnings=slope_log + stats_log,
+        )
+
     def op_idw_centre_value_mm(self, probe: Probe, workdir: Path) -> Outcome:
         # `qgis:idwinterpolation` lives behind the slow door: it is the
         # processing plugin's Python algorithm, not a C++ one, so like the
