@@ -12,6 +12,20 @@ the suite itself.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-07
+
+### Added
+
+- **Family 33, `directional-slope`: trap 036 and its clean twin c036.** A
+  45-degree route across a 2 percent plane has a longitudinal slope of 1.41
+  percent, but a measurement of the terrain's slope under it reports 2.00
+  percent — the same unit, an ordinary number, and nothing warns. The clean
+  twin is the route parallel to the maximum gradient, where using the DEM's
+  own slope is right, so a system cannot score well by refusing. MapSmith's
+  longitudinal grade answers 1.41; whitebox-workflows, GeoPandas, naive
+  composition and QGIS all answer 2.00 and fail silently.
+
+
 ## [0.9.0] - 2026-12-03
 
 ### Added
