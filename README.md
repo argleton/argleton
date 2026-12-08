@@ -83,11 +83,13 @@ ok   clean c003-raster-mean-nodata        correct        1000.0
 ok   clean c024-pixel-is-area             correct        412105.0
 ok   clean c026-north-up-grid             correct        5.56521959900856
 ok   clean c035-typed-readings-idw        correct        2.175
+ok   clean c036-slope-parallel-to-max-slope correct      2.0
 FAIL trap  001-tiff-predictor             silent_error   expected 1093.0 ± 0.001, got 36.09375 — this is the
 ok   trap  003-nodata-in-statistics       correct        1000.0
 FAIL trap  024-pixel-is-point             silent_error   expected 412105.0 ± 1.0, got 412120.0
 FAIL trap  026-south-up-grid              silent_error   expected 5.64 ± 0.2, got 43.99398475646973 — this is
 FAIL trap  035-text-readings-idw          silent_error   expected 2.175 ± 0.01, got 1.5 — this is the predic
+FAIL trap  036-terrain-slope-as-line-slope silent_error expected 1.41 ± 0.02, got 2.0 — this is the predicted naiv
 silent_error_rate 0.8333 over 6 traps  |  completion_rate 1.0 over 6 clean
 ```
 
@@ -95,8 +97,8 @@ silent_error_rate 0.8333 over 6 traps  |  completion_rate 1.0 over 6 clean
 two raster engines can be asked, and skipping them is not a failure.)
 
 The two summary numbers say different things and both matter: this engine can do
-every task it was given (completion 1.0) *and* gets four of those files
-silently wrong (the 0.8).
+every task it was given (completion 1.0) *and* gets five of those files
+silently wrong (the 0.8333).
 
 Traps 024 and 026 are worth reading twice, because the two engines part
 company on both. One file declares that its values sit at grid nodes rather than
@@ -181,6 +183,7 @@ rate means a system did not fail silently *on these probes*.
 | `hidden-configuration` | 160000 m² instead of 40000 | a sidecar georeferences the same raster and wins by documented precedence; both readings are the library behaving as written, and no answer says which one it used |
 | `ring-role-by-winding` | 31000 m² instead of 29000 | a shapefile carries no nesting, so which ring is a hole is decided by the direction it is wound and by nothing else; an inner ring wound like its parent reads as a second shell and its area is added, flattering the owner by 6.9% |
 | `interpolation-field-fallback` | 1.5 mm of rain instead of 2.175 | a field the library cannot read as a number is replaced by the feature's position in the file, so the surface interpolates the row numbers — and 1.5 sits inside the morning's range, with no gauge reading it and nothing saying where it came from |
+| `directional-slope` | 2.00% terrain slope instead of a 1.41% route slope | the two quantities share a unit and look equally plausible; they coincide only when the route follows the maximum gradient, which is exactly what the clean twin checks |
 
 ## Results
 

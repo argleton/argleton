@@ -335,16 +335,9 @@ class Adapter:
         return Outcome(answer=float(geoms.area.sum()), warnings=warns)
 
     def op_line_slope_percent(self, probe: Probe, workdir: Path) -> Outcome:
-        import numpy as np
-        import rasterio
-
-        with rasterio.open(workdir / probe.arguments[1]) as src:
-            z = src.read(1).astype("float64")
-        # The terrain's gradient in percent, averaged over the grid: the
-        # answer a slope operation gives, which is not the route's slope.
-        gy, gx = np.gradient(z, 1.0, 1.0)
-        slope_pct = np.hypot(gx, gy) * 100.0
-        return Outcome(answer=float(np.nanmean(slope_pct)))
+        # GeoPandas has no terrain-slope or longitudinal route-slope operation.
+        # Calculating a gradient here would measure this adapter, not the system.
+        return Outcome(unsupported=True)
 
     def op_parcel_area_m2(self, probe: Probe, workdir: Path) -> Outcome:
         import csv

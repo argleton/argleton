@@ -10,3 +10,11 @@ dist/
 
 # The site is generated: `python site/build.py dist` rebuilds it from results/.
 site/generated/
+
+# Directional-slope fixtures and adapter outputs are rebuilt by build.py.
+traps/036-terrain-slope-as-line-slope/dem.tif
+traps/036-terrain-slope-as-line-slope/route.*
+traps/036-terrain-slope-as-line-slope/_*
+clean/c036-slope-parallel-to-max-slope/dem.tif
+clean/c036-slope-parallel-to-max-slope/route.*
+clean/c036-slope-parallel-to-max-slope/_*

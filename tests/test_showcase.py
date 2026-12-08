@@ -224,6 +224,15 @@ def test_the_readme_transcripts_print_todays_summary_lines():
     assert checked >= 1, "no transcript summary lines found — did the README format change?"
 
 
+def test_whitebox_transcript_includes_every_supported_current_probe():
+    _, systems = latest_run()
+    record = next(r for r in systems.values() if r["adapter"] == "engine:whitebox")
+    section = README.split("$ argleton --adapter engine:whitebox", 1)[1].split("```", 1)[0]
+    transcript = re.findall(r"^(?:ok|FAIL)\s+(?:clean|trap)\s+(\S+)", section, re.MULTILINE)
+    expected = [p["probe_id"] for p in record["per_probe"] if p["verdict"] != "unsupported"]
+    assert sorted(transcript) == sorted(expected)
+
+
 def test_the_install_paragraph_does_not_credit_the_run_to_the_release():
     """The release count and the RUN count are two numbers, one sentence apart.
 
@@ -307,6 +316,8 @@ def test_the_family_counts_agree_everywhere():
     assert NUMBER_WORDS[covered.group(1).lower()] == implemented, "README implemented count"
     assert NUMBER_WORDS[covered.group(2)] == planned + len(unbuilt), "README planned count"
 
+    readme_family_table = re.findall(r"^\| `([a-z-]+)` \|", README, re.MULTILINE)
+    assert len(readme_family_table) == implemented, "README family table row count"
     family_table = re.findall(r"^\| \d+ \| `([a-z-]+)` \|", families_md, re.MULTILINE)
     assert len(family_table) == implemented, "FAMILIES.md implemented table row count"
 

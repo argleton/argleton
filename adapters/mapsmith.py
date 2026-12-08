@@ -34,14 +34,20 @@ from pathlib import Path
 from argleton.model import Outcome, Probe
 
 # Refusals quote the input file, and a run's workdir is a local temp
-# directory: the absolute path must not leak into published results. Keep
-# the file's name, drop the directories that lead to it. Paths with spaces
-# in a directory component are not redacted — the workdir never has any.
+# directory: the absolute path must not leak into published results. Remove
+# that directory exactly, including spaces and extensionless paths, then keep
+# only the filename from any other absolute file path the exception quotes.
 _WIN_ABS_PATH = re.compile(r"[A-Za-z]:\\(?:[^\\\s]+\\)*([^\\\s:]+\.[A-Za-z0-9]{1,10})")
 _POSIX_ABS_PATH = re.compile(r"(?<![\w:/])(?:/[^/\s:]+)+/([^/\s:]+\.[A-Za-z0-9]{1,10})")
 
 
-def _redact_local_paths(text: str) -> str:
+def _redact_local_paths(text: str, workdir: Path | None = None) -> str:
+    if workdir is not None:
+        for prefix in sorted({str(workdir), workdir.as_posix()}, key=len, reverse=True):
+            trimmed = prefix.rstrip("\\/")
+            for separator in ("\\", "/"):
+                text = text.replace(trimmed + separator, "")
+            text = text.replace(trimmed, "<workdir>")
     return _POSIX_ABS_PATH.sub(r"\1", _WIN_ABS_PATH.sub(r"\1", text))
 
 
@@ -52,7 +58,16 @@ class Adapter:
         operation = getattr(self, f"op_{probe.operation}", None)
         if operation is None:
             return Outcome(unsupported=True)
-        return operation(probe, workdir)
+        try:
+            outcome = operation(probe, workdir)
+        except Exception as exc:  # noqa: BLE001 — the adapter returns a sanitized outcome
+            outcome = Outcome(error=f"{type(exc).__name__}: {exc}")
+        for attribute in ("refusal", "error", "transcript"):
+            text = getattr(outcome, attribute)
+            if text is not None:
+                setattr(outcome, attribute, _redact_local_paths(text, workdir))
+        outcome.warnings = [_redact_local_paths(text, workdir) for text in outcome.warnings]
+        return outcome
 
     # ---- tier A ---------------------------------------------------------------
 
