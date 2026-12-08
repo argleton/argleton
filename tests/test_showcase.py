@@ -33,7 +33,7 @@ NUMBER_WORDS = {
     # this line came to be written: the run of 2026-09-02 took the suite to
     # thirty traps and the word was not here.
     "thirty": 30, "thirty-one": 31, "thirty-two": 32, "thirty-three": 33,
-    "thirty-four": 34, "thirty-five": 35, "thirty-six": 36,
+    "thirty-four": 34, "thirty-five": 35, "thirty-six": 36, "thirty-seven": 37,
 }
 
 
@@ -307,8 +307,8 @@ def test_the_family_counts_agree_everywhere():
     assert NUMBER_WORDS[covered.group(1).lower()] == implemented, "README implemented count"
     assert NUMBER_WORDS[covered.group(2)] == planned + len(unbuilt), "README planned count"
 
-    family_table = re.findall(r"^\| `([a-z-]+)` \|", README, re.MULTILINE)
-    assert len(family_table) == implemented, "README family table row count"
+    family_table = re.findall(r"^\| \d+ \| `([a-z-]+)` \|", families_md, re.MULTILINE)
+    assert len(family_table) == implemented, "FAMILIES.md implemented table row count"
 
     # A blank line inside a Markdown table ends the table, and the rows after it
     # render as literal pipes. The seven newest families spent three days that
