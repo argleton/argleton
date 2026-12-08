@@ -42,7 +42,7 @@ pip install "argleton[fixtures]"
 The probes ship with the runner, so that is the whole setup — release 0.10.0 carries the
 36 traps and 33 families, and the adapters the published table further down was made with:
 installing it and rerunning reproduces that table rather than a version of it, for the
-versions of the measured systems the rows name (MapSmith 0.13.1, qgis-mcp 0.15.3). (0.8.0
+versions of the measured systems the rows name (MapSmith 0.14.1, qgis-mcp 0.15.3). (0.8.0
 carries 34 traps and 31 families — everything but the interpolation-fallback pair
 035/c035; 0.7.0 carries 33 traps and 30 families, everything but the antimeridian-ring
 pair 032/c032; 0.6.0 carries 31 traps and 29 families, and adapters that count trap 028
@@ -88,7 +88,7 @@ ok   trap  003-nodata-in-statistics       correct        1000.0
 FAIL trap  024-pixel-is-point             silent_error   expected 412105.0 ± 1.0, got 412120.0
 FAIL trap  026-south-up-grid              silent_error   expected 5.64 ± 0.2, got 43.99398475646973 — this is
 FAIL trap  035-text-readings-idw          silent_error   expected 2.175 ± 0.01, got 1.5 — this is the predic
-silent_error_rate 0.8 over 5 traps  |  completion_rate 1.0 over 5 clean
+silent_error_rate 0.8333 over 6 traps  |  completion_rate 1.0 over 6 clean
 ```
 
 (`skip … unsupported` lines trimmed: the vector probes are outside what these
@@ -110,8 +110,8 @@ at the origin, which turns a 5.7 degree slope into 45. Both engines get the two
 clean twins right.
 
 There is a third adapter, `engine:naive` — read the file, take the statistic,
-report it — and it is the most useful one here. In the published run it scores **0.8571 / 1.0**:
-it answers every clean probe correctly, falls into thirty of the thirty-five traps, and
+report it — and it is the most useful one here. In the published run it scores **0.8611 / 1.0**:
+it answers every clean probe correctly, falls into thirty-one of the thirty-six traps, and
 **passes the other five**. 001, because rasterio undoes the predictor on its behalf; 026,
 because `src.res` reports the cell size faithfully whichever way the rows run, which on that
 probe makes a plain numpy gradient more faithful to the geotransform than a specialised
@@ -143,7 +143,7 @@ Side by side, one glance tells you which you are looking at.
 
 ## What is covered
 
-Thirty-two families of thirty-six, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
+Thirty-three families of thirty-seven, and [FAMILIES.md](docs/FAMILIES.md) says which — so a
 number from here can never be read as broader than it is. A low silent-error
 rate means a system did not fail silently *on these probes*.
 
@@ -187,16 +187,17 @@ rate means a system did not fail silently *on these probes*.
 All thirty-three families, `spec_commit` pinned, no agent in the loop — [every run,
 and what the numbers do not say](results/).
 
-The run of 2026-12-07 is the first over thirty-three families, and it is the run
-where the silent error MapSmith 0.13.0 corrected in its own interpolation gets a
-family of its own: family 32 saves four rainfall readings as text, and
-whitebox-workflows interpolates the row numbers in their place — 1.5 mm where
-the truth is 2.175, and both are ordinary readings for the same morning. The
-three QGIS rows and both compositions parse the text and answer right; MapSmith
-refuses the trap naming the cause, and its row stays 0.00 over all thirty-five
-traps. The run before it is the one where the careful GeoPandas composition
-left 0.00 for the first time, on family 31's single ring across the 180th
-meridian. Two errata stand behind the series, both
+The run of 2026-12-08 is the first over thirty-three families. Family 33 asks
+for the longitudinal slope of a 45-degree route across a plane that rises 2
+percent toward east: the answer is 1.41 percent, while the terrain's slope
+under the route is 2.00. whitebox-workflows, GeoPandas, naive composition and
+all three QGIS rows report the terrain's value and fail silently. MapSmith's
+longitudinal grade reads 1.41, and 1.99 on the clean twin, so its row stays
+0.00 over all thirty-six traps. The run before it gave the interpolation
+fallback a family of its own: four rainfall readings saved as text, and
+whitebox-workflows interpolating the row numbers in their place. Before that,
+the careful GeoPandas composition left 0.00 for the first time on family 31's
+single ring across the 180th meridian. Two errata stand behind the series, both
 errors of this suite and not of the systems measured: from 2026-08-30 to
 2026-09-15 trap 024 was scored against a wrong truth — against the systems that
 were right ([erratum](results/README.md#erratum-2026-09-25-trap-024)) — and
@@ -206,15 +207,15 @@ area ([erratum](results/README.md#erratum-2026-09-27-trap-028-on-the-three-qgis-
 
 | system | silent error rate | completion rate | traps run | not applicable |
 |---|---|---|---|---|
-| MapSmith 0.13.1 (main @ 302bc7e) — **ours** | 0.00 | 1.00 | 35 | 0 |
-| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0556 | 1.00 | 18 | 34 |
-| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 56 |
-| gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 26 |
-| QGIS processing 3.44.12 (via qgis_process) | 0.3235 | 1.00 | 34 | 2 |
-| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3235 | 1.00 | 34 | 2 |
-| QGIS Agent MCP 0.5.0 (local bridge) | 0.3235 | 0.9706 | 34 | 2 |
-| whitebox-workflows 2.0.6 | 0.80 | 1.00 | 5 | 60 |
-| naive composition | 0.8571 | 1.00 | 35 | 0 |
+| MapSmith 0.14.1 (main @ d3c141a) — **ours** | 0.00 | 1.00 | 36 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.1053 | 1.00 | 19 | 34 |
+| rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 58 |
+| gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 28 |
+| QGIS processing 3.44.12 (via qgis_process) | 0.3429 | 1.00 | 35 | 2 |
+| nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3429 | 1.00 | 35 | 2 |
+| QGIS Agent MCP 0.5.0 (local bridge) | 0.3429 | 0.9714 | 35 | 2 |
+| whitebox-workflows 2.0.6 | 0.8333 | 1.00 | 6 | 60 |
+| naive composition | 0.8611 | 1.00 | 36 | 0 |
 
 The last two columns are not decoration. A rate over two traps and a rate over
 eight are different claims, and an adapter that could only be asked one question

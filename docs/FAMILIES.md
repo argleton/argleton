@@ -2,8 +2,8 @@
 
 Thirty-seven families are on the list — twelve from the original design, the rest
 added from reproductions and from a survey of what the archives and the libraries
-themselves warn about. **Thirty-two are implemented.** As of 2026-12-02 the
-published run covers all thirty-two; the remaining four are named under
+themselves warn about. **Thirty-three are implemented.** As of 2026-12-08 the
+published run covers all thirty-three; the remaining four are named under
 [Planned](#planned) and not yet built. This page exists so that
 a number from Argleton can never be read as broader than it is: a low
 silent-error rate means a system did not fail silently *on these probes*, and

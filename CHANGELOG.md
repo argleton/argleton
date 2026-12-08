@@ -25,6 +25,14 @@ the suite itself.
   longitudinal grade answers 1.41; whitebox-workflows, GeoPandas, naive
   composition and QGIS all answer 2.00 and fail silently.
 
+### Fixed
+
+- The directional-slope fixture builders honour the destination passed by the
+  runner, so each system receives its inputs in the per-probe work directory.
+- The MapSmith adapter redacts local temporary paths from every refusal and
+  error detail, keeping the input filename without publishing the machine's
+  directory layout. A regression test executes the real trap 035 refusal.
+
 
 ## [0.9.0] - 2026-12-03
 
