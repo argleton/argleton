@@ -1438,7 +1438,7 @@ def test_the_site_counts_upstream_reports_instead_of_asserting_them():
             continue
         failed = {
             probe["probe_id"] for probe in record["per_probe"]
-            if probe.get("verdict") == "silent_error"
+            if probe.get("population") == "trap" and probe.get("verdict") == "silent_error"
         }
         if failed:
             wrong[name.split()[0]] = failed
@@ -1471,6 +1471,60 @@ def test_the_site_counts_upstream_reports_instead_of_asserting_them():
         "entry in REPORTED at all; the page will say nothing was filed, which "
         "is a claim about our own conduct -- write it deliberately"
     )
+
+
+def _load_site_builder():
+    import importlib.util
+
+    location = importlib.util.spec_from_file_location(
+        "argleton_site_build", ROOT / "site" / "build.py"
+    )
+    builder = importlib.util.module_from_spec(location)
+    location.loader.exec_module(builder)
+    return builder
+
+
+def test_third_party_narrative_counts_traps_and_current_reports():
+    builder = _load_site_builder()
+    _, systems = latest_run()
+    data = list(systems.values())
+    whitebox = next(r for r in data if r["adapter"] == "engine:whitebox")
+    expected = sorted(
+        p["probe_id"] for p in whitebox["per_probe"]
+        if p["population"] == "trap" and p["verdict"] == "silent_error"
+    )
+    assert builder.failed_probes(whitebox) == expected
+    assert len(expected) == 5
+    assert "c036-slope-parallel-to-max-slope" not in expected
+    assert "5 wrong answers out of 6 traps attempted" in builder.third_party_html(data)
+    reporting = builder.reporting_sentence(whitebox)
+    assert "3 of the 5 are filed upstream" in reporting
+    assert "other 2 have no issue yet" in reporting
+    index = (ROOT / "results" / "README.md").read_text(encoding="utf-8")
+    assert "whitebox-workflows fails five of its six traps" in index
+
+
+def test_qgis_narrative_mentions_not_applicable_probes():
+    builder = _load_site_builder()
+    _, systems = latest_run()
+    narrative = builder.third_party_html(list(systems.values()))
+    assert "2 probes marked not applicable" in narrative
+    assert "nothing marked unsupported" not in narrative
+
+
+def test_completion_caption_covers_numeric_clean_failures():
+    template = (ROOT / "site" / "index.template.html").read_text(encoding="utf-8")
+    assert "no answer, a refusal, or an answer outside the declared tolerance" in template
+    assert "came back with no answer at all" not in template
+
+
+def test_zenodo_describes_the_refusal_rule_as_scored():
+    import json
+
+    description = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))["description"]
+    assert "a refusal that names a real defect counts as a pass on a trap" in description
+    assert "refusing a solvable clean probe fails completion" in description
+    assert "a refusal counts as neither a pass nor a silent error" not in description
 
 
 def test_no_public_file_carries_a_mangled_character():

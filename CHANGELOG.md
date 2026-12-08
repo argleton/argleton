@@ -56,7 +56,7 @@ the suite itself.
   [whitebox_next_gen#63](https://github.com/jblindsay/whitebox_next_gen/issues/63).
 - **Run 2026-12-02-trap-035**: all thirty-two families, 35 traps and 35 clean
   probes, nine systems. MapSmith 0.0000 silent errors at 1.00 completion;
-  whitebox 0.80 completion with five traps; gis-mcp 0.2273. The published
+  whitebox 0.80 silent-error rate at 1.00 completion; gis-mcp 0.2273. The published
   table now includes family 32.
 
 ### Fixed

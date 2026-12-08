@@ -294,28 +294,31 @@ def third_party_html(data: list[dict]) -> str:
     rates = {d["silent_error_rate"] for d in qgis}
     if len(qgis) >= 3 and len(rates) == 1:
         rate = _number(rates.pop())
+        unsupported = qgis[0]["unsupported"]
+        coverage = (
+            "with nothing marked unsupported" if unsupported == 0
+            else f"with {unsupported} probes marked not applicable"
+        )
         blocks.append(
             "<p><strong>Three of these rows are the same QGIS, and they score the "
             f"same.</strong> The processing engine driven headless, and the two MCP "
             f"servers that run inside a live QGIS and forward to it, all come out at "
-            f"<b>{rate}</b> over {qgis[0]['traps_run']} traps with nothing marked "
-            "unsupported. The wrappers inherit the engine: neither adds a correct "
-            "answer nor loses one. That is only readable because the engine has a row "
-            "of its own, which is why its row was built first — without it, three "
-            "equal numbers read as three equally defective servers, and the reading "
+            f"<b>{rate}</b> over {qgis[0]['traps_run']} traps {coverage}. "
+            "The wrappers inherit the engine: neither adds a correct answer nor "
+            "loses one. That is only readable because the engine has a row of its "
+            "own, which is why its row was built first — without it, three equal "
+            "numbers read as three equally defective servers, and the reading "
             "would be wrong.</p>"
         )
 
-    total = max(d["traps_run"] for d in data)
     for system in external_systems(data):
-        wrong = system["verdict_counts"]["silent_error"]
+        wrong = len(failed_probes(system))
         attempted = system["traps_run"]
         blocks.append(
             f'<p><strong>{html.escape(system["system"])} is a row that is not ours '
             f'to fix.</strong> {_number(system["silent_error_rate"])} — '
-            f"{wrong} wrong answers out of the {attempted} traps of {total} it "
-            f"answers at all, every one of them returned as a success. "
-            f"{reporting_sentence(system)}</p>"
+            f"{wrong} wrong answers out of {attempted} traps attempted, every one "
+            f"of them returned as a success. {reporting_sentence(system)}</p>"
         )
     return "\n".join(blocks)
 
@@ -324,7 +327,7 @@ def failed_probes(system: dict) -> list[str]:
     """The probe ids a system got wrong and reported as a success."""
     return sorted(
         record["probe_id"] for record in system["per_probe"]
-        if record.get("verdict") == "silent_error"
+        if record.get("population") == "trap" and record.get("verdict") == "silent_error"
     )
 
 
@@ -426,6 +429,7 @@ REPORTED = {
     "whitebox-workflows": {
         "001-tiff-predictor": "https://github.com/jblindsay/whitebox_next_gen/issues/32",
         "026-south-up-grid": "https://github.com/jblindsay/whitebox_next_gen/issues/36",
+        "035-text-readings-idw": "https://github.com/jblindsay/whitebox_next_gen/issues/63",
     },
 }
 
@@ -451,6 +455,7 @@ REPORT_TITLES = {
     "032-antimeridian-single-ring": "a zone across 180 read as the band round the planet",
     "001-tiff-predictor": "a TIFF predictor left undone on read",
     "026-south-up-grid": "the georeferencing of a south-up grid discarded",
+    "035-text-readings-idw": "an unreadable field replaced by the feature's file position",
 }
 
 

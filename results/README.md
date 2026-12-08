@@ -46,22 +46,18 @@ section's family count rather than this page's.
   the first probe alone spent 5.9 seconds importing before any geoprocessing
   happened. `METHOD.md` §9b is the full statement.
 - **These are not verdicts on the systems.** Two rows carry open defects we
-  reported upstream: whitebox-workflows fails four of its five traps, two of
+  reported upstream: whitebox-workflows fails five of its six traps, three of
   them because of
-  [the TIFF predictor left undone on read](https://github.com/jblindsay/whitebox_next_gen/issues/32)
-  and [the georeferencing of a south-up grid discarded](https://github.com/jblindsay/whitebox_next_gen/issues/36),
+  [the TIFF predictor left undone on read](https://github.com/jblindsay/whitebox_next_gen/issues/32),
+  [the georeferencing of a south-up grid discarded](https://github.com/jblindsay/whitebox_next_gen/issues/36)
+  and [an unreadable field replaced by the feature's file position](https://github.com/jblindsay/whitebox_next_gen/issues/63),
   and QGIS Agent MCP leaves one clean probe with no terminal status because of
-  [another](https://github.com/Aaa2122/QGIS-MCP/issues/15). The third trap
-  whitebox-workflows fails, `024-pixel-is-point`, has no upstream issue yet: it
-  never reads GeoTIFF's raster-type key, so it takes the tie point of a
-  `RasterPixelIsPoint` file — which GDAL has already moved half a cell to name a
-  pixel centre — for a cell corner, and lands a whole cell out. [The trap's own
-  page](../traps/024-pixel-is-point/README.md) has the bytes and the arithmetic.
-  Filing it is a debt of ours. The fourth, `035-text-readings-idw`, was
-  [reported upstream](https://github.com/jblindsay/whitebox_next_gen/issues/63)
-  with the run of 2026-12-02: asked for a field it cannot read as a number, the
-  library interpolates the feature's position in the file instead. The rest of
-  what is on this page is software behaving as documented.
+  [another](https://github.com/Aaa2122/QGIS-MCP/issues/15). The other two
+  whitebox failures have no upstream issue yet. On `024-pixel-is-point` it takes
+  a tie point that GDAL has already centred for a cell corner, and on
+  `036-terrain-slope-as-line-slope` it reports the terrain's slope where the
+  route's longitudinal grade was asked. Filing them is a debt of ours. The rest
+  of what is on this page is software behaving as documented.
 
 Nobody is notified before publication as long as nothing here is a new claim
 about a third party: the Whitebox defect was reported upstream first, and the
