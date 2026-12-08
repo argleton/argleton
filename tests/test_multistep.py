@@ -31,3 +31,13 @@ def test_careful_compositions_execute_the_chain_and_return_exact_ids(adapter_nam
     _outcome, verdict = run_probe(load_adapter(adapter_name), probe)
     assert verdict.answer == probe.truth.value
     assert verdict.verdict in ("correct", "correct_with_warning")
+
+
+def test_mapsmith_refusal_keeps_the_filename_but_drops_the_local_directory(tmp_path):
+    pytest.importorskip("mapsmith")
+    probe = load_probe(ROOT / "traps" / "035-text-readings-idw")
+    outcome, verdict = run_probe(load_adapter("adapters.mapsmith:Adapter"), probe, keep=tmp_path)
+    assert verdict.verdict == "refused_correctly"
+    assert outcome.refusal is not None
+    assert str(tmp_path / probe.id) not in outcome.refusal
+    assert "gauges.shp" in outcome.refusal

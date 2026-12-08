@@ -557,7 +557,7 @@ class Adapter:
         try:
             raster.zonal_statistics(str(source), str(zone), str(output), stats=["mean"])
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             # MapSmith refuses rather than guesses in several places, and a
             # refusal that names its reason is a different result from a crash.
             if "has no CRS" in text or "Refusing" in text:
@@ -588,7 +588,7 @@ class Adapter:
                 str(workdir / probe.arguments[0]), str(output), method=method
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text or "square degrees" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -626,7 +626,7 @@ class Adapter:
                 predicate="within",
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -657,7 +657,7 @@ class Adapter:
                 str(source), str(buffered), str(joined), predicate="within"
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text or "no layer was chosen" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -685,7 +685,7 @@ class Adapter:
                 str(source), str(buffered), str(joined), predicate="within"
             )
         except Exception as exc:  # noqa: BLE001
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text or "no layer was chosen" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -727,7 +727,7 @@ class Adapter:
                 str(workdir / probe.arguments[0]), "EPSG:4326", str(output)
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -758,7 +758,7 @@ class Adapter:
                 str(workdir / probe.arguments[1]), str(cells), str(joined)
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if "has no CRS" in text or "Refusing" in text or "needs a point layer" in text:
                 return Outcome(refusal=text)
             return Outcome(error=f"{type(exc).__name__}: {text}")
@@ -815,7 +815,7 @@ class Adapter:
                 radius=1000.0,
             )
         except Exception as exc:  # noqa: BLE001 — a refusal and a crash are different verdicts
-            text = str(exc)
+            text = _redact_local_paths(str(exc))
             if ("not a number" in text or "is not present" in text or "refuses" in text
                     or "Refusing" in text or "has no CRS" in text):
                 return Outcome(refusal=text)
