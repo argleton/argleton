@@ -12,7 +12,7 @@ the suite itself.
 
 ## [Unreleased]
 
-## [0.10.0] - 2026-12-07
+## [0.10.0] - 2026-12-08
 
 ### Added
 

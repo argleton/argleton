@@ -16,7 +16,7 @@ identifiers:
 url: "https://argleton.org"
 license: Apache-2.0
 version: "0.10.0"
-date-released: "2026-12-07"
+date-released: "2026-12-08"
 abstract: >-
   Probes whose right answer is known by construction — derived on paper, never
   measured from a reference implementation — and whose typical wrong answer
