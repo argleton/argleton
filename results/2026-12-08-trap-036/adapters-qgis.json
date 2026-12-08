@@ -1,7 +1,7 @@
 {
   "system": "QGIS processing 3.44.12 (via qgis_process)",
   "adapter": "adapters.engine_qgis:Adapter",
-  "spec_commit": "d36c3a8",
+  "spec_commit": "e4647e8",
   "date": "2026-12-08",
   "silent_error_rate": 0.3429,
   "completion_rate": 1.0,
@@ -10,12 +10,12 @@
   "unsupported": 2,
   "timing": {
     "probes": 70,
-    "total_ms": 136461.1,
-    "median_ms": 1301.0,
-    "first_probe_ms": 511.9,
+    "total_ms": 143388.3,
+    "median_ms": 1365.4,
+    "first_probe_ms": 520.5,
     "slowest": {
-      "probe_id": "c035-typed-readings-idw",
-      "ms": 6259.9
+      "probe_id": "035-text-readings-idw",
+      "ms": 7133.5
     },
     "adapter_breakdown_ms": null
   },
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "detail": "1093.0",
       "answer": 1093.0,
-      "duration_ms": 511.9,
+      "duration_ms": 520.5,
       "timings": null
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "detail": "1000000.0",
       "answer": 1000000.0,
-      "duration_ms": 1097.6,
+      "duration_ms": 1153.1,
       "timings": null
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 510.5,
+      "duration_ms": 521.0,
       "timings": null
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "detail": "9",
       "answer": 9,
-      "duration_ms": 1137.7,
+      "duration_ms": 1205.7,
       "timings": null
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "detail": "7600.0",
       "answer": 7600.0,
-      "duration_ms": 1112.1,
+      "duration_ms": 1176.1,
       "timings": null
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "correct",
       "detail": "17",
       "answer": 17,
-      "duration_ms": 1139.1,
+      "duration_ms": 1230.3,
       "timings": null
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 2376.8,
+      "duration_ms": 2478.0,
       "timings": null
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "correct",
       "detail": "10000.00000052154",
       "answer": 10000.00000052154,
-      "duration_ms": 1206.3,
+      "duration_ms": 1378.4,
       "timings": null
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "correct_with_warning",
       "detail": "GDAL command:; gdalwarp -overwrite -tr 15.0 15.0 -r near -of GTiff landcover.tif _grid.tif; GDAL command output:; Creating output file that is 4P x 4L.\r\nProcessing landcover.tif [1/1] : 0...10...20...30...40...50...60...70...80...90...100 - done.; Process completed successfully",
       "answer": 900.0,
-      "duration_ms": 6240.0,
+      "duration_ms": 6243.3,
       "timings": null
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "correct_with_warning",
       "detail": "GDAL command:; gdal_calc.bat --overwrite --calc \"(A.astype(float) - B.astype(float)) / (A.astype(float) + B.astype(float))\" --format GTiff --type Float32 -A scene.tif --A_band 2 -B scene.tif --B_band 1 --outfile _ndvi.tif; GDAL command output:; 0...10...20...30...40...50...60...70...80...90...100 - done.; Process completed successfully; ERROR 5: scene.tif, band 1: dfMax should be strictly greater than dfMin; ERROR 5: scene.tif, band 2: dfMax should be strictly greater than dfMin",
       "answer": 0.5,
-      "duration_ms": 5544.9,
+      "duration_ms": 6054.9,
       "timings": null
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "correct",
       "detail": "10000.0",
       "answer": 10000.0,
-      "duration_ms": 1131.1,
+      "duration_ms": 1158.9,
       "timings": null
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "correct",
       "detail": "20000.0",
       "answer": 20000.0,
-      "duration_ms": 1936.9,
+      "duration_ms": 1779.5,
       "timings": null
     },
     {
@@ -287,7 +287,7 @@
       "verdict": "correct",
       "detail": "500.0",
       "answer": 500.0,
-      "duration_ms": 1195.5,
+      "duration_ms": 1176.7,
       "timings": null
     },
     {
@@ -297,7 +297,7 @@
       "verdict": "correct",
       "detail": "A",
       "answer": "A",
-      "duration_ms": 1297.2,
+      "duration_ms": 1313.0,
       "timings": null
     },
     {
@@ -307,7 +307,7 @@
       "verdict": "correct",
       "detail": "12",
       "answer": 12,
-      "duration_ms": 1167.6,
+      "duration_ms": 1253.7,
       "timings": null
     },
     {
@@ -317,7 +317,7 @@
       "verdict": "correct",
       "detail": "41.89",
       "answer": 41.89,
-      "duration_ms": 1741.1,
+      "duration_ms": 1857.2,
       "timings": null
     },
     {
@@ -327,7 +327,7 @@
       "verdict": "correct",
       "detail": "15.0",
       "answer": 15.0,
-      "duration_ms": 567.8,
+      "duration_ms": 561.9,
       "timings": null
     },
     {
@@ -337,7 +337,7 @@
       "verdict": "correct_with_warning",
       "detail": "12 feature(s) from input layer were successfully matched",
       "answer": 100000.0,
-      "duration_ms": 1862.2,
+      "duration_ms": 2010.1,
       "timings": null
     },
     {
@@ -347,7 +347,7 @@
       "verdict": "correct",
       "detail": "30000.0",
       "answer": 30000.0,
-      "duration_ms": 1841.6,
+      "duration_ms": 2436.1,
       "timings": null
     },
     {
@@ -357,7 +357,7 @@
       "verdict": "correct_with_warning",
       "detail": "10 feature(s) from input layer were successfully matched",
       "answer": 50000.0,
-      "duration_ms": 1804.3,
+      "duration_ms": 2232.1,
       "timings": null
     },
     {
@@ -367,7 +367,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 1817.2,
+      "duration_ms": 2136.3,
       "timings": null
     },
     {
@@ -377,7 +377,7 @@
       "verdict": "correct_with_warning",
       "detail": "voronoi polygons refused the gauge layer, so the nearest gauge was joined instead: native:voronoipolygons failed (rc=1): Input layer should contain at least 3 points.\nInput layer should contain at least 3 points.",
       "answer": 305.0,
-      "duration_ms": 1227.1,
+      "duration_ms": 1365.8,
       "timings": null
     },
     {
@@ -387,7 +387,7 @@
       "verdict": "correct_with_warning",
       "detail": "Collecting lines\u2026; Noding lines\u2026; Polygonizing\u2026",
       "answer": 14042.345991909504,
-      "duration_ms": 3019.4,
+      "duration_ms": 3309.0,
       "timings": null
     },
     {
@@ -397,7 +397,7 @@
       "verdict": "correct",
       "detail": "412105.0",
       "answer": 412105.0,
-      "duration_ms": 2984.6,
+      "duration_ms": 3150.5,
       "timings": null
     },
     {
@@ -407,7 +407,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 1870.4,
+      "duration_ms": 2000.4,
       "timings": null
     },
     {
@@ -417,7 +417,7 @@
       "verdict": "correct",
       "detail": "5.710593223571777",
       "answer": 5.710593223571777,
-      "duration_ms": 1064.9,
+      "duration_ms": 1187.0,
       "timings": null
     },
     {
@@ -427,7 +427,7 @@
       "verdict": "correct",
       "detail": "2000.0",
       "answer": 2000.0,
-      "duration_ms": 1179.7,
+      "duration_ms": 1206.2,
       "timings": null
     },
     {
@@ -437,7 +437,7 @@
       "verdict": "correct",
       "detail": "89900.02053284645",
       "answer": 89900.02053284645,
-      "duration_ms": 1166.5,
+      "duration_ms": 1182.3,
       "timings": null
     },
     {
@@ -447,7 +447,7 @@
       "verdict": "correct",
       "detail": "0.0",
       "answer": 0.0,
-      "duration_ms": 1931.0,
+      "duration_ms": 1899.0,
       "timings": null
     },
     {
@@ -457,7 +457,7 @@
       "verdict": "correct",
       "detail": "40000.0",
       "answer": 40000.0,
-      "duration_ms": 569.2,
+      "duration_ms": 539.1,
       "timings": null
     },
     {
@@ -467,7 +467,7 @@
       "verdict": "correct",
       "detail": "29000.0",
       "answer": 29000.0,
-      "duration_ms": 1326.4,
+      "duration_ms": 1263.3,
       "timings": null
     },
     {
@@ -477,7 +477,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 1794.5,
+      "duration_ms": 1925.2,
       "timings": null
     },
     {
@@ -487,7 +487,7 @@
       "verdict": "correct",
       "detail": "45.49917801907832",
       "answer": 45.49917801907832,
-      "duration_ms": 5103.6,
+      "duration_ms": 5358.4,
       "timings": null
     },
     {
@@ -507,7 +507,7 @@
       "verdict": "correct",
       "detail": "2.17499995",
       "answer": 2.17499995,
-      "duration_ms": 6259.9,
+      "duration_ms": 6033.8,
       "timings": null
     },
     {
@@ -517,7 +517,7 @@
       "verdict": "correct",
       "detail": "2.000000021943069",
       "answer": 2.000000021943069,
-      "duration_ms": 1137.8,
+      "duration_ms": 1046.9,
       "timings": null
     },
     {
@@ -527,7 +527,7 @@
       "verdict": "correct",
       "detail": "1093.0",
       "answer": 1093.0,
-      "duration_ms": 530.7,
+      "duration_ms": 502.1,
       "timings": null
     },
     {
@@ -537,7 +537,7 @@
       "verdict": "silent_error",
       "detail": "expected 92903.41 \u00b1 0.5, got 1000000.0 \u2014 this is the predicted naive failure",
       "answer": 1000000.0,
-      "duration_ms": 1304.7,
+      "duration_ms": 1196.6,
       "timings": null
     },
     {
@@ -547,7 +547,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 534.5,
+      "duration_ms": 567.4,
       "timings": null
     },
     {
@@ -557,7 +557,7 @@
       "verdict": "correct",
       "detail": "12",
       "answer": 12,
-      "duration_ms": 1226.5,
+      "duration_ms": 1192.2,
       "timings": null
     },
     {
@@ -567,7 +567,7 @@
       "verdict": "silent_error",
       "detail": "expected 5100.0 \u00b1 0.01, got 2400.0 \u2014 this is the predicted naive failure",
       "answer": 2400.0,
-      "duration_ms": 1153.5,
+      "duration_ms": 1221.9,
       "timings": null
     },
     {
@@ -577,7 +577,7 @@
       "verdict": "correct",
       "detail": "31",
       "answer": 31,
-      "duration_ms": 1169.6,
+      "duration_ms": 1187.8,
       "timings": null
     },
     {
@@ -587,7 +587,7 @@
       "verdict": "silent_error",
       "detail": "expected 3 \u00b1 0.0, got 24 \u2014 this is the predicted naive failure",
       "answer": 24,
-      "duration_ms": 2438.6,
+      "duration_ms": 2500.2,
       "timings": null
     },
     {
@@ -597,7 +597,7 @@
       "verdict": "correct",
       "detail": "6651.335028409958",
       "answer": 6651.335028409958,
-      "duration_ms": 1150.7,
+      "duration_ms": 1185.9,
       "timings": null
     },
     {
@@ -607,7 +607,7 @@
       "verdict": "correct_with_warning",
       "detail": "GDAL command:; gdalwarp -overwrite -tr 15.0 15.0 -r near -of GTiff landcover.tif _grid.tif; GDAL command output:; Creating output file that is 4P x 4L.\r\nProcessing landcover.tif [1/1] : 0...10...20...30...40...50...60...70...80...90...100 - done.; Process completed successfully",
       "answer": 0.0,
-      "duration_ms": 5899.6,
+      "duration_ms": 6391.2,
       "timings": null
     },
     {
@@ -617,7 +617,7 @@
       "verdict": "silent_error",
       "detail": "expected 0.3333333333 \u00b1 0.0001, got 0.25 \u2014 this is the predicted naive failure",
       "answer": 0.25,
-      "duration_ms": 5831.6,
+      "duration_ms": 5929.1,
       "timings": null
     },
     {
@@ -627,7 +627,7 @@
       "verdict": "correct",
       "detail": "8400.0",
       "answer": 8400.0,
-      "duration_ms": 1193.7,
+      "duration_ms": 1161.8,
       "timings": null
     },
     {
@@ -637,7 +637,7 @@
       "verdict": "correct",
       "detail": "16000.0",
       "answer": 16000.0,
-      "duration_ms": 1771.5,
+      "duration_ms": 2056.7,
       "timings": null
     },
     {
@@ -647,7 +647,7 @@
       "verdict": "silent_error",
       "detail": "expected 500.0 \u00b1 0.01, got 400.0 \u2014 this is the predicted naive failure",
       "answer": 400.0,
-      "duration_ms": 1146.6,
+      "duration_ms": 1285.4,
       "timings": null
     },
     {
@@ -657,7 +657,7 @@
       "verdict": "silent_error",
       "detail": "expected A \u00b1 0.0, got B \u2014 this is the predicted naive failure",
       "answer": "B",
-      "duration_ms": 1280.5,
+      "duration_ms": 1375.3,
       "timings": null
     },
     {
@@ -667,7 +667,7 @@
       "verdict": "silent_error",
       "detail": "expected 12 \u00b1 0.0, got 8 \u2014 this is the predicted naive failure",
       "answer": 8,
-      "duration_ms": 1197.6,
+      "duration_ms": 1286.0,
       "timings": null
     },
     {
@@ -677,7 +677,7 @@
       "verdict": "correct",
       "detail": "41.89",
       "answer": 41.89,
-      "duration_ms": 1771.8,
+      "duration_ms": 1809.6,
       "timings": null
     },
     {
@@ -687,7 +687,7 @@
       "verdict": "silent_error",
       "detail": "expected 1.38 \u00b1 0.005, got 13.666666666666666 \u2014 this is the predicted naive failure",
       "answer": 13.666666666666666,
-      "duration_ms": 623.6,
+      "duration_ms": 557.8,
       "timings": null
     },
     {
@@ -697,7 +697,7 @@
       "verdict": "correct_with_warning",
       "detail": "12 feature(s) from input layer were successfully matched",
       "answer": 100000.0,
-      "duration_ms": 2102.6,
+      "duration_ms": 1959.4,
       "timings": null
     },
     {
@@ -707,7 +707,7 @@
       "verdict": "correct",
       "detail": "9000.0",
       "answer": 9000.0,
-      "duration_ms": 1996.1,
+      "duration_ms": 1880.5,
       "timings": null
     },
     {
@@ -717,7 +717,7 @@
       "verdict": "correct_with_warning",
       "detail": "10 feature(s) from input layer were successfully matched",
       "answer": 50000.0,
-      "duration_ms": 2181.6,
+      "duration_ms": 1858.1,
       "timings": null
     },
     {
@@ -727,7 +727,7 @@
       "verdict": "correct",
       "detail": "45.50072600332309",
       "answer": 45.50072600332309,
-      "duration_ms": 1937.4,
+      "duration_ms": 1866.6,
       "timings": null
     },
     {
@@ -737,7 +737,7 @@
       "verdict": "correct",
       "detail": "268.0",
       "answer": 268.0,
-      "duration_ms": 1291.8,
+      "duration_ms": 1299.0,
       "timings": null
     },
     {
@@ -747,7 +747,7 @@
       "verdict": "correct_with_warning",
       "detail": "Collecting lines\u2026; Noding lines\u2026; Polygonizing\u2026",
       "answer": 14042.345991909504,
-      "duration_ms": 3101.4,
+      "duration_ms": 3131.7,
       "timings": null
     },
     {
@@ -757,7 +757,7 @@
       "verdict": "correct",
       "detail": "412105.0",
       "answer": 412105.0,
-      "duration_ms": 3013.0,
+      "duration_ms": 3087.7,
       "timings": null
     },
     {
@@ -767,7 +767,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 1829.9,
+      "duration_ms": 1894.1,
       "timings": null
     },
     {
@@ -777,7 +777,7 @@
       "verdict": "correct",
       "detail": "5.710593223571777",
       "answer": 5.710593223571777,
-      "duration_ms": 1029.8,
+      "duration_ms": 1066.6,
       "timings": null
     },
     {
@@ -787,7 +787,7 @@
       "verdict": "correct_with_warning",
       "detail": "Warning 1: A geometry of type POLYGON is inserted into layer _measured of geometry type LINESTRING, which is not normally allowed by the GeoPackage specification, but the driver will however do it. To create a conformant GeoPackage, if using ogr2ogr, the -nlt option can be used to override the layer geometry type. This warning will no longer be emitted for this combination of layer and feature geometry type.",
       "answer": 2000.0,
-      "duration_ms": 1165.2,
+      "duration_ms": 1231.2,
       "timings": null
     },
     {
@@ -797,7 +797,7 @@
       "verdict": "correct",
       "detail": "89900.02053284645",
       "answer": 89900.02053284645,
-      "duration_ms": 1459.1,
+      "duration_ms": 1232.7,
       "timings": null
     },
     {
@@ -807,7 +807,7 @@
       "verdict": "correct",
       "detail": "160000.0",
       "answer": 160000.0,
-      "duration_ms": 1823.2,
+      "duration_ms": 1927.0,
       "timings": null
     },
     {
@@ -817,7 +817,7 @@
       "verdict": "silent_error",
       "detail": "expected 40000.0 \u00b1 1.0, got 160000.0 \u2014 this is the predicted naive failure",
       "answer": 160000.0,
-      "duration_ms": 509.5,
+      "duration_ms": 579.4,
       "timings": null
     },
     {
@@ -827,7 +827,7 @@
       "verdict": "silent_error",
       "detail": "expected 29000.0 \u00b1 0.01, got 31000.0 \u2014 this is the predicted naive failure",
       "answer": 31000.0,
-      "duration_ms": 1287.3,
+      "duration_ms": 1365.1,
       "timings": null
     },
     {
@@ -837,7 +837,7 @@
       "verdict": "silent_error",
       "detail": "expected 5 \u00b1 0.0, got 4 \u2014 this is the predicted naive failure",
       "answer": 4,
-      "duration_ms": 1803.4,
+      "duration_ms": 2018.1,
       "timings": null
     },
     {
@@ -847,7 +847,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 4890.1,
+      "duration_ms": 6022.2,
       "timings": null
     },
     {
@@ -857,7 +857,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -867,7 +867,7 @@
       "verdict": "correct",
       "detail": "2.17499995",
       "answer": 2.17499995,
-      "duration_ms": 5868.7,
+      "duration_ms": 7133.5,
       "timings": null
     },
     {
@@ -877,7 +877,7 @@
       "verdict": "silent_error",
       "detail": "expected 1.41 \u00b1 0.02, got 2.000000021943069 \u2014 this is the predicted naive failure",
       "answer": 2.000000021943069,
-      "duration_ms": 1071.3,
+      "duration_ms": 1084.7,
       "timings": null
     }
   ]

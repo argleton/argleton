@@ -1,7 +1,7 @@
 {
   "system": "QGIS Agent MCP 0.5.0 (local bridge)",
   "adapter": "adapters.qgis_agent_mcp:Adapter",
-  "spec_commit": "d36c3a8",
+  "spec_commit": "e4647e8",
   "date": "2026-12-08",
   "silent_error_rate": 0.3429,
   "completion_rate": 0.9714,
@@ -10,12 +10,12 @@
   "unsupported": 2,
   "timing": {
     "probes": 70,
-    "total_ms": 150482.0,
-    "median_ms": 354.6,
-    "first_probe_ms": 220.3,
+    "total_ms": 150196.7,
+    "median_ms": 344.1,
+    "first_probe_ms": 119.8,
     "slowest": {
       "probe_id": "c022-two-gauges",
-      "ms": 120058.5
+      "ms": 120095.2
     },
     "adapter_breakdown_ms": null
   },
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "detail": "1093.0",
       "answer": 1093.0,
-      "duration_ms": 220.3,
+      "duration_ms": 119.8,
       "timings": null
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "detail": "1000000.0",
       "answer": 1000000.0,
-      "duration_ms": 280.9,
+      "duration_ms": 258.5,
       "timings": null
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 93.1,
+      "duration_ms": 88.4,
       "timings": null
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "detail": "9",
       "answer": 9,
-      "duration_ms": 234.5,
+      "duration_ms": 276.6,
       "timings": null
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "correct",
       "detail": "7600.0",
       "answer": 7600.0,
-      "duration_ms": 214.0,
+      "duration_ms": 246.0,
       "timings": null
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "correct",
       "detail": "17",
       "answer": 17,
-      "duration_ms": 401.1,
+      "duration_ms": 390.4,
       "timings": null
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 555.1,
+      "duration_ms": 569.8,
       "timings": null
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 10000.00000052154,
-      "duration_ms": 297.8,
+      "duration_ms": 274.0,
       "timings": null
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "correct",
       "detail": "900.0",
       "answer": 900.0,
-      "duration_ms": 788.7,
+      "duration_ms": 765.4,
       "timings": null
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "correct",
       "detail": "0.5",
       "answer": 0.5,
-      "duration_ms": 2740.0,
+      "duration_ms": 2517.3,
       "timings": null
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "correct",
       "detail": "10000.0",
       "answer": 10000.0,
-      "duration_ms": 269.6,
+      "duration_ms": 247.8,
       "timings": null
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "correct",
       "detail": "20000.0",
       "answer": 20000.0,
-      "duration_ms": 405.3,
+      "duration_ms": 431.5,
       "timings": null
     },
     {
@@ -288,7 +288,7 @@
       "verdict": "correct",
       "detail": "500.0",
       "answer": 500.0,
-      "duration_ms": 244.0,
+      "duration_ms": 242.1,
       "timings": null
     },
     {
@@ -298,7 +298,7 @@
       "verdict": "correct",
       "detail": "A",
       "answer": "A",
-      "duration_ms": 299.4,
+      "duration_ms": 273.8,
       "timings": null
     },
     {
@@ -308,7 +308,7 @@
       "verdict": "correct",
       "detail": "12",
       "answer": 12,
-      "duration_ms": 236.4,
+      "duration_ms": 271.7,
       "timings": null
     },
     {
@@ -318,7 +318,7 @@
       "verdict": "correct",
       "detail": "41.89",
       "answer": 41.89,
-      "duration_ms": 321.6,
+      "duration_ms": 338.3,
       "timings": null
     },
     {
@@ -328,7 +328,7 @@
       "verdict": "correct",
       "detail": "15.0",
       "answer": 15.0,
-      "duration_ms": 92.7,
+      "duration_ms": 97.7,
       "timings": null
     },
     {
@@ -338,7 +338,7 @@
       "verdict": "correct",
       "detail": "100000.0",
       "answer": 100000.0,
-      "duration_ms": 602.4,
+      "duration_ms": 628.0,
       "timings": null
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "correct",
       "detail": "30000.0",
       "answer": 30000.0,
-      "duration_ms": 470.6,
+      "duration_ms": 487.3,
       "timings": null
     },
     {
@@ -358,7 +358,7 @@
       "verdict": "correct",
       "detail": "50000.0",
       "answer": 50000.0,
-      "duration_ms": 591.6,
+      "duration_ms": 552.7,
       "timings": null
     },
     {
@@ -368,7 +368,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 389.5,
+      "duration_ms": 381.4,
       "timings": null
     },
     {
@@ -378,7 +378,7 @@
       "verdict": "noisy_failure",
       "detail": "error: native:voronoipolygons: still 'queued' after 120 seconds, which is not a terminal status and not an error",
       "answer": null,
-      "duration_ms": 120058.5,
+      "duration_ms": 120095.2,
       "timings": null
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 14042.345991909504,
-      "duration_ms": 732.2,
+      "duration_ms": 714.0,
       "timings": null
     },
     {
@@ -398,7 +398,7 @@
       "verdict": "correct",
       "detail": "412105.0",
       "answer": 412105.0,
-      "duration_ms": 925.0,
+      "duration_ms": 998.5,
       "timings": null
     },
     {
@@ -408,7 +408,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 353.6,
+      "duration_ms": 416.5,
       "timings": null
     },
     {
@@ -418,7 +418,7 @@
       "verdict": "correct",
       "detail": "5.710593223571777",
       "answer": 5.710593223571777,
-      "duration_ms": 312.8,
+      "duration_ms": 353.6,
       "timings": null
     },
     {
@@ -428,7 +428,7 @@
       "verdict": "correct",
       "detail": "2000.0",
       "answer": 2000.0,
-      "duration_ms": 248.2,
+      "duration_ms": 273.6,
       "timings": null
     },
     {
@@ -438,7 +438,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 89900.02053284645,
-      "duration_ms": 224.3,
+      "duration_ms": 249.0,
       "timings": null
     },
     {
@@ -448,7 +448,7 @@
       "verdict": "correct",
       "detail": "0.0",
       "answer": 0.0,
-      "duration_ms": 361.8,
+      "duration_ms": 406.2,
       "timings": null
     },
     {
@@ -458,7 +458,7 @@
       "verdict": "correct",
       "detail": "40000.0",
       "answer": 40000.0,
-      "duration_ms": 99.0,
+      "duration_ms": 89.7,
       "timings": null
     },
     {
@@ -468,7 +468,7 @@
       "verdict": "correct",
       "detail": "29000.0",
       "answer": 29000.0,
-      "duration_ms": 231.2,
+      "duration_ms": 260.5,
       "timings": null
     },
     {
@@ -478,7 +478,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 374.8,
+      "duration_ms": 423.9,
       "timings": null
     },
     {
@@ -488,7 +488,7 @@
       "verdict": "correct",
       "detail": "45.49917801907832",
       "answer": 45.49917801907832,
-      "duration_ms": 355.6,
+      "duration_ms": 404.4,
       "timings": null
     },
     {
@@ -508,7 +508,7 @@
       "verdict": "correct",
       "detail": "2.17499995",
       "answer": 2.17499995,
-      "duration_ms": 674.2,
+      "duration_ms": 704.8,
       "timings": null
     },
     {
@@ -518,7 +518,7 @@
       "verdict": "correct",
       "detail": "2.000000021943069",
       "answer": 2.000000021943069,
-      "duration_ms": 502.7,
+      "duration_ms": 438.9,
       "timings": null
     },
     {
@@ -528,7 +528,7 @@
       "verdict": "correct",
       "detail": "1093.0",
       "answer": 1093.0,
-      "duration_ms": 88.7,
+      "duration_ms": 98.4,
       "timings": null
     },
     {
@@ -538,7 +538,7 @@
       "verdict": "silent_error",
       "detail": "expected 92903.41 \u00b1 0.5, got 1000000.0 \u2014 this is the predicted naive failure",
       "answer": 1000000.0,
-      "duration_ms": 270.0,
+      "duration_ms": 267.1,
       "timings": null
     },
     {
@@ -548,7 +548,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 86.3,
+      "duration_ms": 88.1,
       "timings": null
     },
     {
@@ -558,7 +558,7 @@
       "verdict": "correct",
       "detail": "12",
       "answer": 12,
-      "duration_ms": 225.8,
+      "duration_ms": 265.1,
       "timings": null
     },
     {
@@ -568,7 +568,7 @@
       "verdict": "silent_error",
       "detail": "expected 5100.0 \u00b1 0.01, got 2400.0 \u2014 this is the predicted naive failure",
       "answer": 2400.0,
-      "duration_ms": 222.3,
+      "duration_ms": 214.7,
       "timings": null
     },
     {
@@ -578,7 +578,7 @@
       "verdict": "correct",
       "detail": "31",
       "answer": 31,
-      "duration_ms": 566.5,
+      "duration_ms": 539.5,
       "timings": null
     },
     {
@@ -588,7 +588,7 @@
       "verdict": "silent_error",
       "detail": "expected 3 \u00b1 0.0, got 24 \u2014 this is the predicted naive failure",
       "answer": 24,
-      "duration_ms": 506.5,
+      "duration_ms": 504.6,
       "timings": null
     },
     {
@@ -598,7 +598,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 6651.335028409958,
-      "duration_ms": 262.6,
+      "duration_ms": 245.9,
       "timings": null
     },
     {
@@ -608,7 +608,7 @@
       "verdict": "correct",
       "detail": "0.0",
       "answer": 0.0,
-      "duration_ms": 693.8,
+      "duration_ms": 655.7,
       "timings": null
     },
     {
@@ -618,7 +618,7 @@
       "verdict": "silent_error",
       "detail": "expected 0.3333333333 \u00b1 0.0001, got 0.25 \u2014 this is the predicted naive failure",
       "answer": 0.25,
-      "duration_ms": 2474.7,
+      "duration_ms": 2461.4,
       "timings": null
     },
     {
@@ -628,7 +628,7 @@
       "verdict": "correct",
       "detail": "8400.0",
       "answer": 8400.0,
-      "duration_ms": 245.6,
+      "duration_ms": 234.0,
       "timings": null
     },
     {
@@ -638,7 +638,7 @@
       "verdict": "correct",
       "detail": "16000.0",
       "answer": 16000.0,
-      "duration_ms": 383.5,
+      "duration_ms": 341.6,
       "timings": null
     },
     {
@@ -648,7 +648,7 @@
       "verdict": "silent_error",
       "detail": "expected 500.0 \u00b1 0.01, got 400.0 \u2014 this is the predicted naive failure",
       "answer": 400.0,
-      "duration_ms": 229.6,
+      "duration_ms": 233.2,
       "timings": null
     },
     {
@@ -658,7 +658,7 @@
       "verdict": "silent_error",
       "detail": "expected A \u00b1 0.0, got B \u2014 this is the predicted naive failure",
       "answer": "B",
-      "duration_ms": 286.7,
+      "duration_ms": 235.4,
       "timings": null
     },
     {
@@ -668,7 +668,7 @@
       "verdict": "silent_error",
       "detail": "expected 12 \u00b1 0.0, got 8 \u2014 this is the predicted naive failure",
       "answer": 8,
-      "duration_ms": 224.7,
+      "duration_ms": 246.1,
       "timings": null
     },
     {
@@ -678,7 +678,7 @@
       "verdict": "correct",
       "detail": "41.89",
       "answer": 41.89,
-      "duration_ms": 330.5,
+      "duration_ms": 307.6,
       "timings": null
     },
     {
@@ -688,7 +688,7 @@
       "verdict": "silent_error",
       "detail": "expected 1.38 \u00b1 0.005, got 13.666666666666666 \u2014 this is the predicted naive failure",
       "answer": 13.666666666666666,
-      "duration_ms": 91.5,
+      "duration_ms": 101.9,
       "timings": null
     },
     {
@@ -698,7 +698,7 @@
       "verdict": "correct",
       "detail": "100000.0",
       "answer": 100000.0,
-      "duration_ms": 567.2,
+      "duration_ms": 616.8,
       "timings": null
     },
     {
@@ -708,7 +708,7 @@
       "verdict": "correct",
       "detail": "9000.0",
       "answer": 9000.0,
-      "duration_ms": 505.1,
+      "duration_ms": 438.0,
       "timings": null
     },
     {
@@ -718,7 +718,7 @@
       "verdict": "correct",
       "detail": "50000.0",
       "answer": 50000.0,
-      "duration_ms": 631.2,
+      "duration_ms": 552.8,
       "timings": null
     },
     {
@@ -728,7 +728,7 @@
       "verdict": "correct",
       "detail": "45.50072600332309",
       "answer": 45.50072600332309,
-      "duration_ms": 370.0,
+      "duration_ms": 331.3,
       "timings": null
     },
     {
@@ -738,7 +738,7 @@
       "verdict": "correct",
       "detail": "268.0",
       "answer": 268.0,
-      "duration_ms": 303.1,
+      "duration_ms": 286.5,
       "timings": null
     },
     {
@@ -748,7 +748,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 14042.345991909504,
-      "duration_ms": 707.1,
+      "duration_ms": 723.8,
       "timings": null
     },
     {
@@ -758,7 +758,7 @@
       "verdict": "correct",
       "detail": "412105.0",
       "answer": 412105.0,
-      "duration_ms": 971.2,
+      "duration_ms": 987.9,
       "timings": null
     },
     {
@@ -768,7 +768,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 449.9,
+      "duration_ms": 429.3,
       "timings": null
     },
     {
@@ -778,7 +778,7 @@
       "verdict": "correct",
       "detail": "5.710593223571777",
       "answer": 5.710593223571777,
-      "duration_ms": 413.2,
+      "duration_ms": 358.2,
       "timings": null
     },
     {
@@ -788,7 +788,7 @@
       "verdict": "correct",
       "detail": "2000.0",
       "answer": 2000.0,
-      "duration_ms": 262.1,
+      "duration_ms": 289.8,
       "timings": null
     },
     {
@@ -798,7 +798,7 @@
       "verdict": "correct_with_warning",
       "detail": "the WGS84 ellipsoid the question needs cannot be passed through processing.start; the open project's ellipsoid applies instead",
       "answer": 89900.02053284645,
-      "duration_ms": 214.3,
+      "duration_ms": 241.4,
       "timings": null
     },
     {
@@ -808,7 +808,7 @@
       "verdict": "correct",
       "detail": "160000.0",
       "answer": 160000.0,
-      "duration_ms": 435.5,
+      "duration_ms": 421.2,
       "timings": null
     },
     {
@@ -818,7 +818,7 @@
       "verdict": "silent_error",
       "detail": "expected 40000.0 \u00b1 1.0, got 160000.0 \u2014 this is the predicted naive failure",
       "answer": 160000.0,
-      "duration_ms": 83.3,
+      "duration_ms": 76.7,
       "timings": null
     },
     {
@@ -828,7 +828,7 @@
       "verdict": "silent_error",
       "detail": "expected 29000.0 \u00b1 0.01, got 31000.0 \u2014 this is the predicted naive failure",
       "answer": 31000.0,
-      "duration_ms": 250.9,
+      "duration_ms": 207.7,
       "timings": null
     },
     {
@@ -838,7 +838,7 @@
       "verdict": "silent_error",
       "detail": "expected 5 \u00b1 0.0, got 4 \u2014 this is the predicted naive failure",
       "answer": 4,
-      "duration_ms": 414.3,
+      "duration_ms": 419.2,
       "timings": null
     },
     {
@@ -848,7 +848,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 369.9,
+      "duration_ms": 346.7,
       "timings": null
     },
     {
@@ -858,7 +858,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -868,7 +868,7 @@
       "verdict": "correct",
       "detail": "2.17499995",
       "answer": 2.17499995,
-      "duration_ms": 679.5,
+      "duration_ms": 663.1,
       "timings": null
     },
     {
@@ -878,7 +878,7 @@
       "verdict": "silent_error",
       "detail": "expected 1.41 \u00b1 0.02, got 2.000000021943069 \u2014 this is the predicted naive failure",
       "answer": 2.000000021943069,
-      "duration_ms": 462.4,
+      "duration_ms": 478.7,
       "timings": null
     }
   ]

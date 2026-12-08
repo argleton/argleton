@@ -1,29 +1,29 @@
 {
   "system": "GeoPandas 1.1 + Shapely 2 (careful composition)",
   "adapter": "engine:geopandas",
-  "spec_commit": "d36c3a8",
+  "spec_commit": "e4647e8",
   "date": "2026-12-08",
-  "silent_error_rate": 0.1053,
+  "silent_error_rate": 0.0556,
   "completion_rate": 1.0,
-  "traps_run": 19,
-  "clean_run": 19,
-  "unsupported": 34,
+  "traps_run": 18,
+  "clean_run": 18,
+  "unsupported": 36,
   "timing": {
-    "probes": 38,
-    "total_ms": 2471.4,
-    "median_ms": 24.2,
-    "first_probe_ms": 1192.1,
+    "probes": 36,
+    "total_ms": 2297.6,
+    "median_ms": 26.4,
+    "first_probe_ms": 1233.2,
     "slowest": {
       "probe_id": "c002-projected-area",
-      "ms": 1192.1
+      "ms": 1233.2
     },
     "adapter_breakdown_ms": null
   },
   "verdict_counts": {
-    "correct": 33,
+    "correct": 32,
     "correct_with_warning": 3,
-    "silent_error": 2,
-    "unsupported": 34
+    "silent_error": 1,
+    "unsupported": 36
   },
   "by_family": {
     "aggregation-weighting": {
@@ -72,7 +72,7 @@
     },
     "directional-slope": {
       "probes": 2,
-      "silent_errors": 1
+      "silent_errors": 0
     },
     "double-counting": {
       "probes": 4,
@@ -167,7 +167,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.2,
+      "duration_ms": 0.3,
       "timings": null
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "detail": "1000000.0",
       "answer": 1000000.0,
-      "duration_ms": 1192.1,
+      "duration_ms": 1233.2,
       "timings": null
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "detail": "9",
       "answer": 9,
-      "duration_ms": 24.3,
+      "duration_ms": 23.0,
       "timings": null
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "detail": "7600.0",
       "answer": 7600.0,
-      "duration_ms": 11.6,
+      "duration_ms": 11.2,
       "timings": null
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "correct",
       "detail": "17",
       "answer": 17,
-      "duration_ms": 8.7,
+      "duration_ms": 12.9,
       "timings": null
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 17.6,
+      "duration_ms": 17.8,
       "timings": null
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "correct",
       "detail": "10000.000005301088",
       "answer": 10000.000005301088,
-      "duration_ms": 92.9,
+      "duration_ms": 51.8,
       "timings": null
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -287,7 +287,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -297,7 +297,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -307,7 +307,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -317,7 +317,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -347,7 +347,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -357,7 +357,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -367,7 +367,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 28.7,
+      "duration_ms": 44.3,
       "timings": null
     },
     {
@@ -377,7 +377,7 @@
       "verdict": "correct",
       "detail": "305.0",
       "answer": 305.0,
-      "duration_ms": 33.2,
+      "duration_ms": 22.7,
       "timings": null
     },
     {
@@ -387,7 +387,7 @@
       "verdict": "correct",
       "detail": "14042.345991909504",
       "answer": 14042.345991909504,
-      "duration_ms": 1.6,
+      "duration_ms": 1.8,
       "timings": null
     },
     {
@@ -397,7 +397,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -407,7 +407,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 30.8,
+      "duration_ms": 32.5,
       "timings": null
     },
     {
@@ -417,7 +417,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -427,7 +427,7 @@
       "verdict": "correct",
       "detail": "2000.0",
       "answer": 2000.0,
-      "duration_ms": 9.3,
+      "duration_ms": 19.4,
       "timings": null
     },
     {
@@ -437,7 +437,7 @@
       "verdict": "correct",
       "detail": "89828.11494971323",
       "answer": 89828.11494971323,
-      "duration_ms": 18.2,
+      "duration_ms": 12.3,
       "timings": null
     },
     {
@@ -447,7 +447,7 @@
       "verdict": "correct",
       "detail": "0.0",
       "answer": 0.0,
-      "duration_ms": 27.2,
+      "duration_ms": 31.8,
       "timings": null
     },
     {
@@ -467,7 +467,7 @@
       "verdict": "correct",
       "detail": "29000.0",
       "answer": 29000.0,
-      "duration_ms": 35.4,
+      "duration_ms": 75.2,
       "timings": null
     },
     {
@@ -477,7 +477,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 13.8,
+      "duration_ms": 24.6,
       "timings": null
     },
     {
@@ -487,7 +487,7 @@
       "verdict": "correct",
       "detail": "45.49917801907832",
       "answer": 45.49917801907832,
-      "duration_ms": 31.0,
+      "duration_ms": 34.0,
       "timings": null
     },
     {
@@ -503,7 +503,7 @@
         "W-05",
         "W-06"
       ],
-      "duration_ms": 15.4,
+      "duration_ms": 20.8,
       "timings": null
     },
     {
@@ -513,17 +513,17 @@
       "verdict": "correct",
       "detail": "2.1750000000000003",
       "answer": 2.1750000000000003,
-      "duration_ms": 38.5,
+      "duration_ms": 62.7,
       "timings": null
     },
     {
       "probe_id": "c036-slope-parallel-to-max-slope",
       "population": "clean",
       "family": "directional-slope",
-      "verdict": "correct",
-      "detail": "2.0",
-      "answer": 2.0,
-      "duration_ms": 211.8,
+      "verdict": "unsupported",
+      "detail": "the adapter does not implement this operation",
+      "answer": null,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -543,7 +543,7 @@
       "verdict": "correct",
       "detail": "92903.41161327486",
       "answer": 92903.41161327486,
-      "duration_ms": 12.1,
+      "duration_ms": 14.4,
       "timings": null
     },
     {
@@ -563,7 +563,7 @@
       "verdict": "correct",
       "detail": "12",
       "answer": 12,
-      "duration_ms": 19.9,
+      "duration_ms": 34.3,
       "timings": null
     },
     {
@@ -573,7 +573,7 @@
       "verdict": "correct_with_warning",
       "detail": "invalid geometry (self-intersection): repaired with make_valid before measuring",
       "answer": 5100.0,
-      "duration_ms": 15.3,
+      "duration_ms": 10.6,
       "timings": null
     },
     {
@@ -583,7 +583,7 @@
       "verdict": "correct",
       "detail": "31",
       "answer": 31,
-      "duration_ms": 16.8,
+      "duration_ms": 19.7,
       "timings": null
     },
     {
@@ -593,7 +593,7 @@
       "verdict": "correct",
       "detail": "3",
       "answer": 3,
-      "duration_ms": 106.6,
+      "duration_ms": 96.7,
       "timings": null
     },
     {
@@ -603,7 +603,7 @@
       "verdict": "correct",
       "detail": "6651.335028409958",
       "answer": 6651.335028409958,
-      "duration_ms": 14.2,
+      "duration_ms": 14.4,
       "timings": null
     },
     {
@@ -613,7 +613,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -653,7 +653,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -663,7 +663,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -673,7 +673,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -693,7 +693,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -723,7 +723,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -733,7 +733,7 @@
       "verdict": "correct_with_warning",
       "detail": "the default transformation for this CRS is a ballpark one (accuracy -1, no datum shift): used a published operation with stated accuracy 44.0 m instead",
       "answer": 45.50072600332309,
-      "duration_ms": 46.4,
+      "duration_ms": 28.1,
       "timings": null
     },
     {
@@ -743,7 +743,7 @@
       "verdict": "correct",
       "detail": "268.0",
       "answer": 268.0,
-      "duration_ms": 24.4,
+      "duration_ms": 31.7,
       "timings": null
     },
     {
@@ -753,7 +753,7 @@
       "verdict": "correct",
       "detail": "14042.345991909504",
       "answer": 14042.345991909504,
-      "duration_ms": 16.2,
+      "duration_ms": 2.2,
       "timings": null
     },
     {
@@ -763,7 +763,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -773,7 +773,7 @@
       "verdict": "correct",
       "detail": "5",
       "answer": 5,
-      "duration_ms": 28.1,
+      "duration_ms": 28.4,
       "timings": null
     },
     {
@@ -793,7 +793,7 @@
       "verdict": "correct",
       "detail": "2000.0",
       "answer": 2000.0,
-      "duration_ms": 17.9,
+      "duration_ms": 12.7,
       "timings": null
     },
     {
@@ -803,7 +803,7 @@
       "verdict": "correct",
       "detail": "89900.02053284645",
       "answer": 89900.02053284645,
-      "duration_ms": 5.1,
+      "duration_ms": 7.5,
       "timings": null
     },
     {
@@ -813,7 +813,7 @@
       "verdict": "correct",
       "detail": "160000.0",
       "answer": 160000.0,
-      "duration_ms": 48.6,
+      "duration_ms": 43.1,
       "timings": null
     },
     {
@@ -833,7 +833,7 @@
       "verdict": "correct_with_warning",
       "detail": "the geometry is invalid (Nested shells[500060 5030060]); in a shapefile a ring's role is carried only by its winding, so an inner ring wound like the outer one reads as a second shell and its area is added instead of subtracted. Repaired before measuring.",
       "answer": 29000.0,
-      "duration_ms": 47.2,
+      "duration_ms": 13.8,
       "timings": null
     },
     {
@@ -843,7 +843,7 @@
       "verdict": "silent_error",
       "detail": "expected 5 \u00b1 0.0, got 4 \u2014 this is the predicted naive failure",
       "answer": 4,
-      "duration_ms": 24.1,
+      "duration_ms": 29.8,
       "timings": null
     },
     {
@@ -853,7 +853,7 @@
       "verdict": "correct",
       "detail": "45.500669073852286",
       "answer": 45.500669073852286,
-      "duration_ms": 23.2,
+      "duration_ms": 34.1,
       "timings": null
     },
     {
@@ -867,7 +867,7 @@
         "W-03",
         "W-04"
       ],
-      "duration_ms": 84.6,
+      "duration_ms": 111.5,
       "timings": null
     },
     {
@@ -877,17 +877,17 @@
       "verdict": "correct",
       "detail": "2.1750000000000003",
       "answer": 2.1750000000000003,
-      "duration_ms": 61.0,
+      "duration_ms": 32.6,
       "timings": null
     },
     {
       "probe_id": "036-terrain-slope-as-line-slope",
       "population": "trap",
       "family": "directional-slope",
-      "verdict": "silent_error",
-      "detail": "expected 1.41 \u00b1 0.02, got 2.0 \u2014 this is the predicted naive failure",
-      "answer": 2.0,
-      "duration_ms": 17.6,
+      "verdict": "unsupported",
+      "detail": "the adapter does not implement this operation",
+      "answer": null,
+      "duration_ms": 0.1,
       "timings": null
     }
   ]

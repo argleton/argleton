@@ -22,13 +22,17 @@ the suite itself.
   percent — the same unit, an ordinary number, and nothing warns. The clean
   twin is the route parallel to the maximum gradient, where using the DEM's
   own slope is right, so a system cannot score well by refusing. MapSmith's
-  longitudinal grade answers 1.41; whitebox-workflows, GeoPandas, naive
-  composition and QGIS all answer 2.00 and fail silently.
+  longitudinal grade answers 1.41; whitebox-workflows, naive composition and
+  QGIS answer with the terrain's slope and fail silently. GeoPandas has no
+  such operation and is `unsupported`.
 
 ### Fixed
 
 - The directional-slope fixture builders honour the destination passed by the
   runner, so each system receives its inputs in the per-probe work directory.
+- The directional-slope adapters no longer calculate a gradient themselves:
+  GeoPandas is `unsupported`, while Whitebox uses its native slope and mean.
+  An earlier run draft was regenerated after the correction.
 - The MapSmith adapter redacts local temporary paths from every refusal and
   error detail, keeping the input filename without publishing the machine's
   directory layout. A regression test executes the real trap 035 refusal.

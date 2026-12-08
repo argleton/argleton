@@ -80,20 +80,29 @@ we can require, and that run's section says plainly what happened instead.
 ## 2026-12-08 — family 33, and the slope that is not the route's
 
 Published run: [`2026-12-08-trap-036/`](2026-12-08-trap-036/).
-`spec_commit` [`d36c3a8`](../../../commit/d36c3a8), thirty-six traps and
+`spec_commit` [`e4647e8`](../../../commit/e4647e8), thirty-six traps and
 thirty-six clean cases across thirty-three families, nine systems.
 
 | system | silent error rate | completion rate | traps run | probes n/a |
 |---|---|---|---|---|
-| MapSmith 0.14.1 (main @ d3c141a) | 0.00 | 1.00 | 36 | 0 |
-| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.1053 | 1.00 | 19 | 34 |
+| MapSmith 0.14.1 (main @ 84ba934) | 0.00 | 1.00 | 36 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0556 | 1.00 | 18 | 36 |
 | rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 58 |
 | gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 28 |
 | QGIS processing 3.44.12 (via qgis_process) | 0.3429 | 1.00 | 35 | 2 |
 | nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3429 | 1.00 | 35 | 2 |
 | QGIS Agent MCP 0.5.0 (local bridge) | 0.3429 | 0.9714 | 35 | 2 |
-| whitebox-workflows 2.0.6 | 0.8333 | 1.00 | 6 | 60 |
+| whitebox-workflows 2.0.6 | 0.8333 | 0.8333 | 6 | 60 |
 | naive composition | 0.8611 | 1.00 | 36 | 0 |
+
+**Erratum, 2026-12-08.** An earlier draft of this run had the GeoPandas and
+Whitebox adapters calculate `np.gradient` and its mean themselves, measuring
+adapter-authored algorithms rather than the named systems. The corrected run
+here replaces that draft before publication: GeoPandas is `unsupported` on
+this family, while Whitebox uses its own `terrain.slope` and `calculate_mean`.
+The native Whitebox answer is 1.9799343331 percent on both probes; the trap is
+a silent error and the clean twin misses the predeclared 0.02 tolerance. No
+tolerance or result was adjusted to hide that outcome.
 
 **Why this family exists.** A route's slope and the terrain's slope share a
 unit and almost everything else, and they are not the same quantity. Trap
@@ -104,16 +113,17 @@ percent, but a measurement of the terrain's slope under the route reports
 2.00 percent. The number is plausible, correctly unit-ed, and wrong — it is
 the gradient of the ground, not the grade of the track. The clean twin
 [`c036`](../clean/c036-slope-parallel-to-max-slope/) runs due east along the
-maximum gradient, where the two numbers coincide, and every system that uses
-the DEM's own `slope` is right to pass: the defect is the angle, not the tool.
+maximum gradient, where the two quantities coincide conceptually: the intended
+defect is the angle, not the tool. Whitebox's native mean nevertheless misses
+the declared tolerance, as the erratum above records.
 
-**What the table shows.** whitebox-workflows, GeoPandas, naive composition and
-all three QGIS rows report 2.00 percent and fail the trap silently. Reaching
-for the terrain's own slope operation is the natural thing to do, and it is
-wrong precisely because nothing about it looks wrong. MapSmith's longitudinal
-grade reads 1.41 percent (and 1.99 on the twin), so its row stays 0.00 over
-all thirty-six traps: the operation exists to separate the two quantities,
-and the trap exists to prove the separation matters.
+**What the table shows.** whitebox-workflows, naive composition and all three
+QGIS rows answer with the terrain's slope and fail the trap silently;
+GeoPandas is `unsupported` because it has no such operation. Whitebox's native
+mean also misses the clean tolerance, as the erratum above records. MapSmith's
+longitudinal grade reads 1.41 percent (and 1.99 on the twin), so its row stays
+0.00 over all thirty-six traps: the operation exists to separate the two
+quantities, and the trap exists to prove the separation matters.
 
 ## 2026-12-02 — family 32, and the surface of the row numbers
 

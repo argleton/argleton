@@ -1,27 +1,27 @@
 {
   "system": "whitebox-workflows 2.0.6",
   "adapter": "engine:whitebox",
-  "spec_commit": "d36c3a8",
+  "spec_commit": "e4647e8",
   "date": "2026-12-08",
   "silent_error_rate": 0.8333,
-  "completion_rate": 1.0,
+  "completion_rate": 0.8333,
   "traps_run": 6,
   "clean_run": 6,
   "unsupported": 60,
   "timing": {
     "probes": 12,
-    "total_ms": 2095.4,
-    "median_ms": 24.9,
-    "first_probe_ms": 30.1,
+    "total_ms": 3204.0,
+    "median_ms": 242.8,
+    "first_probe_ms": 18.0,
     "slowest": {
       "probe_id": "c026-north-up-grid",
-      "ms": 517.7
+      "ms": 565.5
     },
     "adapter_breakdown_ms": null
   },
   "verdict_counts": {
-    "correct": 7,
-    "silent_error": 5,
+    "correct": 6,
+    "silent_error": 6,
     "unsupported": 60
   },
   "by_family": {
@@ -71,7 +71,7 @@
     },
     "directional-slope": {
       "probes": 2,
-      "silent_errors": 1
+      "silent_errors": 2
     },
     "double-counting": {
       "probes": 4,
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "detail": "1093.0",
       "answer": 1093.0,
-      "duration_ms": 30.1,
+      "duration_ms": 18.0,
       "timings": null
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 17.3,
+      "duration_ms": 17.0,
       "timings": null
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -306,7 +306,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -316,7 +316,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -336,7 +336,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -356,7 +356,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -386,7 +386,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -396,7 +396,7 @@
       "verdict": "correct",
       "detail": "412105.0",
       "answer": 412105.0,
-      "duration_ms": 2.9,
+      "duration_ms": 2.3,
       "timings": null
     },
     {
@@ -406,7 +406,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -416,7 +416,7 @@
       "verdict": "correct",
       "detail": "5.56521959900856",
       "answer": 5.56521959900856,
-      "duration_ms": 517.7,
+      "duration_ms": 565.5,
       "timings": null
     },
     {
@@ -426,7 +426,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -436,7 +436,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -456,7 +456,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -486,7 +486,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -506,17 +506,17 @@
       "verdict": "correct",
       "detail": "2.175",
       "answer": 2.175,
-      "duration_ms": 429.2,
+      "duration_ms": 513.7,
       "timings": null
     },
     {
       "probe_id": "c036-slope-parallel-to-max-slope",
       "population": "clean",
       "family": "directional-slope",
-      "verdict": "correct",
-      "detail": "2.0",
-      "answer": 2.0,
-      "duration_ms": 195.4,
+      "verdict": "silent_error",
+      "detail": "expected 2.0 \u00b1 0.02, got 1.9799343331305843",
+      "answer": 1.9799343331305843,
+      "duration_ms": 544.8,
       "timings": null
     },
     {
@@ -526,7 +526,7 @@
       "verdict": "silent_error",
       "detail": "expected 1093.0 \u00b1 0.001, got 36.09375 \u2014 this is the predicted naive failure",
       "answer": 36.09375,
-      "duration_ms": 13.9,
+      "duration_ms": 9.8,
       "timings": null
     },
     {
@@ -536,7 +536,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -546,7 +546,7 @@
       "verdict": "correct",
       "detail": "1000.0",
       "answer": 1000.0,
-      "duration_ms": 18.0,
+      "duration_ms": 16.0,
       "timings": null
     },
     {
@@ -556,7 +556,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -576,7 +576,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -626,7 +626,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -636,7 +636,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -666,7 +666,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -676,7 +676,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -706,7 +706,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -726,7 +726,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -746,7 +746,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -756,7 +756,7 @@
       "verdict": "silent_error",
       "detail": "expected 412105.0 \u00b1 1.0, got 412120.0",
       "answer": 412120.0,
-      "duration_ms": 3.2,
+      "duration_ms": 2.3,
       "timings": null
     },
     {
@@ -776,7 +776,7 @@
       "verdict": "silent_error",
       "detail": "expected 5.64 \u00b1 0.2, got 43.99398475646973 \u2014 this is the predicted naive failure",
       "answer": 43.99398475646973,
-      "duration_ms": 432.6,
+      "duration_ms": 531.3,
       "timings": null
     },
     {
@@ -786,7 +786,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -796,7 +796,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -806,7 +806,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.1,
+      "duration_ms": 0.0,
       "timings": null
     },
     {
@@ -826,7 +826,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -846,7 +846,7 @@
       "verdict": "unsupported",
       "detail": "the adapter does not implement this operation",
       "answer": null,
-      "duration_ms": 0.0,
+      "duration_ms": 0.1,
       "timings": null
     },
     {
@@ -866,7 +866,7 @@
       "verdict": "silent_error",
       "detail": "expected 2.175 \u00b1 0.01, got 1.5 \u2014 this is the predicted naive failure",
       "answer": 1.5,
-      "duration_ms": 415.4,
+      "duration_ms": 467.6,
       "timings": null
     },
     {
@@ -874,9 +874,9 @@
       "population": "trap",
       "family": "directional-slope",
       "verdict": "silent_error",
-      "detail": "expected 1.41 \u00b1 0.02, got 2.0 \u2014 this is the predicted naive failure",
-      "answer": 2.0,
-      "duration_ms": 19.7,
+      "detail": "expected 1.41 \u00b1 0.02, got 1.9799343331305843",
+      "answer": 1.9799343331305843,
+      "duration_ms": 515.7,
       "timings": null
     }
   ]

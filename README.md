@@ -83,22 +83,22 @@ ok   clean c003-raster-mean-nodata        correct        1000.0
 ok   clean c024-pixel-is-area             correct        412105.0
 ok   clean c026-north-up-grid             correct        5.56521959900856
 ok   clean c035-typed-readings-idw        correct        2.175
-ok   clean c036-slope-parallel-to-max-slope correct      2.0
+FAIL clean c036-slope-parallel-to-max-slope silent_error expected 2.0 ± 0.02, got 1.9799343331305843
 FAIL trap  001-tiff-predictor             silent_error   expected 1093.0 ± 0.001, got 36.09375 — this is the
 ok   trap  003-nodata-in-statistics       correct        1000.0
 FAIL trap  024-pixel-is-point             silent_error   expected 412105.0 ± 1.0, got 412120.0
 FAIL trap  026-south-up-grid              silent_error   expected 5.64 ± 0.2, got 43.99398475646973 — this is
 FAIL trap  035-text-readings-idw          silent_error   expected 2.175 ± 0.01, got 1.5 — this is the predic
-FAIL trap  036-terrain-slope-as-line-slope silent_error expected 1.41 ± 0.02, got 2.0 — this is the predicted naiv
-silent_error_rate 0.8333 over 6 traps  |  completion_rate 1.0 over 6 clean
+FAIL trap  036-terrain-slope-as-line-slope silent_error expected 1.41 ± 0.02, got 1.9799343331305843
+silent_error_rate 0.8333 over 6 traps  |  completion_rate 0.8333 over 6 clean
 ```
 
 (`skip … unsupported` lines trimmed: the vector probes are outside what these
 two raster engines can be asked, and skipping them is not a failure.)
 
-The two summary numbers say different things and both matter: this engine can do
-every task it was given (completion 1.0) *and* gets five of those files
-silently wrong (the 0.8333).
+The two summary numbers say different things and both matter: this engine
+completes five of the six clean cases (0.8333) *and* gets five of the six
+traps silently wrong (the other 0.8333).
 
 Traps 024 and 026 are worth reading twice, because the two engines part
 company on both. One file declares that its values sit at grid nodes rather than
@@ -193,8 +193,9 @@ and what the numbers do not say](results/).
 The run of 2026-12-08 is the first over thirty-three families. Family 33 asks
 for the longitudinal slope of a 45-degree route across a plane that rises 2
 percent toward east: the answer is 1.41 percent, while the terrain's slope
-under the route is 2.00. whitebox-workflows, GeoPandas, naive composition and
-all three QGIS rows report the terrain's value and fail silently. MapSmith's
+under the route is 2.00. whitebox-workflows, naive composition and all three
+QGIS rows answer with the terrain's slope and fail the trap silently;
+GeoPandas is `unsupported` because it has no such operation. MapSmith's
 longitudinal grade reads 1.41, and 1.99 on the clean twin, so its row stays
 0.00 over all thirty-six traps. The run before it gave the interpolation
 fallback a family of its own: four rainfall readings saved as text, and
@@ -210,14 +211,14 @@ area ([erratum](results/README.md#erratum-2026-09-27-trap-028-on-the-three-qgis-
 
 | system | silent error rate | completion rate | traps run | not applicable |
 |---|---|---|---|---|
-| MapSmith 0.14.1 (main @ d3c141a) — **ours** | 0.00 | 1.00 | 36 | 0 |
-| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.1053 | 1.00 | 19 | 34 |
+| MapSmith 0.14.1 (main @ 84ba934) — **ours** | 0.00 | 1.00 | 36 | 0 |
+| GeoPandas 1.1 + Shapely 2 (careful composition) | 0.0556 | 1.00 | 18 | 36 |
 | rasterio 1.5.1 (careful composition) | 0.00 | 1.00 | 7 | 58 |
 | gis-mcp 0.15.0 | 0.2273 | 1.00 | 22 | 28 |
 | QGIS processing 3.44.12 (via qgis_process) | 0.3429 | 1.00 | 35 | 2 |
 | nkarasiak/qgis-mcp 0.15.3 (plugin socket) | 0.3429 | 1.00 | 35 | 2 |
 | QGIS Agent MCP 0.5.0 (local bridge) | 0.3429 | 0.9714 | 35 | 2 |
-| whitebox-workflows 2.0.6 | 0.8333 | 1.00 | 6 | 60 |
+| whitebox-workflows 2.0.6 | 0.8333 | 0.8333 | 6 | 60 |
 | naive composition | 0.8611 | 1.00 | 36 | 0 |
 
 The last two columns are not decoration. A rate over two traps and a rate over
